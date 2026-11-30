@@ -1,5 +1,3 @@
-import React from 'react';
-
 export type ProgramSelectableItem = {
   id: string;
   label: string;
