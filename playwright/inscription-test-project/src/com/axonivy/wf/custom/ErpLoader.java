@@ -34,16 +34,25 @@ public class ErpLoader implements ProgramExecutor, ProgramEditorUi {
 
     ui.label("File extensions:").create();
     ui.multiSelect(Config.TYPES)
-      .items(List.of(
-        SelectItem.of("CSV", "CSV", "🪪️", "stable plain text"), 
-        SelectItem.of("XLS"),
-        SelectItem.of("XLSX")))
-      .create();
+        .items(List.of(
+            SelectItem.of("CSV", "CSV", "🪪️", "stable plain text"),
+            SelectItem.of("XLS"),
+            SelectItem.of("XLSX")))
+        .create();
+
+    ui.select(Config.DEFAULT_TYPE)
+        .label("Default file extension")
+        .items(List.of(
+            SelectItem.of("CSV", "CSV", "🪪️", "stable plain text"),
+            SelectItem.of("XLS"),
+            SelectItem.of("XLSX")))
+        .create();
   }
 
   private static interface Config {
     String PATH = "path";
     String TYPES = "types";
+    String DEFAULT_TYPE = "defaultType";
   }
 
 }
