@@ -50,5 +50,9 @@ test.describe('Program', () => {
     await multi.expectValue('CSV,XLS');
 
     await multi.expectChipItem('CSV', { emoji: '🪪️', description: 'stable plain text' });
+
+    const defaultFileExtension = config.select({ label: 'Default file extension' });
+    await defaultFileExtension.choose('XLSX');
+    await defaultFileExtension.expectValue('XLSX');
   });
 });
