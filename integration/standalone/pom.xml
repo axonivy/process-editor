@@ -6,7 +6,7 @@
 
   <groupId>ch.ivyteam.ivy.process</groupId>
   <artifactId>process-editor-standalone-client</artifactId>
-  <version>14.0.1-SNAPSHOT</version>
+  <version>14.0.3-SNAPSHOT</version>
   <packaging>pom</packaging>
 
   <distributionManagement>
@@ -52,7 +52,7 @@
           <plugin>
             <groupId>org.codehaus.mojo</groupId>
             <artifactId>exec-maven-plugin</artifactId>
-            <version>3.5.0</version>
+            <version>3.8.0</version>
             <executions>
               <execution>
                 <id>build-standalone-client</id>
