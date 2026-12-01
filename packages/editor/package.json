@@ -27,7 +27,7 @@
   "peerDependencies": {
     "@axonivy/ui-components": "~14.0.3-next",
     "@axonivy/ui-icons": "~14.0.3-next",
-    "@tanstack/react-query": "^5.64",
+    "@tanstack/react-query": "^5.108.4",
     "@tanstack/react-table": "^9.1",
     "i18next": "^26.0.0",
     "inversify": "^6.2",
