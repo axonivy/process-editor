@@ -19,7 +19,7 @@
     "@axonivy/ui-components": "next-14.0.3",
     "@axonivy/ui-icons": "next-14.0.3",
     "@eclipse-glsp/client": "2.7.0",
-    "@tanstack/react-query": "^5.102.8",
+    "@tanstack/react-query": "^5.108.4",
     "i18next": "^26.4.0",
     "i18next-browser-languagedetector": "^8.2.1",
     "inversify": "^6.2.2",
@@ -29,7 +29,7 @@
   },
   "devDependencies": {
     "@axonivy/monaco-vite-plugin": "workspace:~",
-    "@tanstack/react-query-devtools": "^5.102.8",
+    "@tanstack/react-query-devtools": "^5.108.4",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vscode/codicons": "^0.0.45",
