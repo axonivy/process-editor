@@ -1,4 +1,4 @@
-import { test } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 import type { CreateProcessResult } from '../../glsp-protocol';
 import { createProcess } from '../../glsp-protocol';
 import { openElementInscription, type Inscription } from '../../page-objects/inscription/inscription-view';
@@ -53,5 +53,19 @@ test.describe('Code Editor', () => {
     const timeout = expirySection.scriptInput('Timeout');
     await timeout.triggerContentAssist();
     await timeout.expectContentAssistContains('in');
+  });
+
+  test('ScriptArea QuickFixes', async () => {
+    const outputPart = view.inscriptionTab('Output');
+    await outputPart.open();
+    await outputPart.section('Mapping').toggle();
+    await outputPart.section('Code').toggle();
+    const scriptArea = outputPart.scriptArea();
+    await scriptArea.fill('ivy.task.activator();');
+    await scriptArea.triggerQuickFixes();
+    await scriptArea.expectQuickFixesContain('Suppress deprecation warning');
+    await scriptArea.expectQuickFixesContain('Suppress deprecation warning in entire code');
+    await scriptArea.executeQuickFix('Suppress deprecation warning');
+    await expect(scriptArea.code).toContainText('// ignore warning: deprecation');
   });
 });
