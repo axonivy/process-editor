@@ -1,5 +1,6 @@
 import type { Locator, Page } from '@playwright/test';
 import { expect } from '@playwright/test';
+import { cmdCtrl } from '../editor/test-helper';
 
 class CodeEditor {
   private readonly contentAssist: Locator;
@@ -138,7 +139,7 @@ class CodeEditor {
   async triggerQuickFixes(options?: { available: boolean }) {
     await this.activate();
     await expect(this.quickFixes).toBeHidden();
-    await this.page.keyboard.press('Control+.');
+    await this.page.keyboard.press(`${cmdCtrl(this.page.context().browser()?.browserType().name())}+.`);
     if (!options || options.available) {
       await expect(this.quickFixes).toBeVisible();
     } else {
@@ -151,8 +152,8 @@ class CodeEditor {
   }
 
   async executeQuickFix(quickFix: string) {
-    // eslint-disable-next-line playwright/no-force-option
-    await this.quickFixes.getByText(quickFix, { exact: true }).click({ force: true });
+    await expect(this.quickFixes.getByText(quickFix, { exact: true })).toBeVisible();
+    await this.page.keyboard.press('Enter');
   }
 }
 
