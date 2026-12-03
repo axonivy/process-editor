@@ -83,7 +83,8 @@ export interface InscriptionActionArgs {
     | 'openEndPage'
     | 'openCms'
     | 'openPage'
-    | 'openProgram';
+    | 'openProgram'
+    | 'runAction';
   context: InscriptionElementContext;
   payload: string;
 }

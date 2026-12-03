@@ -78,7 +78,7 @@ type ContextHelperProps = {
     restEntityTypes?: string[];
     restEntityInfo?: VariableInfo;
     javaClasses?: ProgramInterface[];
-    groups?: Group[];
+    groups?: DeepPartial<Group[]>;
     contentObject?: ContentObject[];
     datatypes?: JavaType[];
     ivyTypes?: JavaType[];
@@ -196,7 +196,7 @@ const ContextHelper = (
           case 'meta/program/types':
             return Promise.resolve(props.meta?.javaClasses ?? []);
           case 'meta/program/editor':
-            return Promise.resolve(props.meta?.groups ?? []);
+            return Promise.resolve((props.meta?.groups ?? []) as Group[]);
           case 'meta/cms/tree':
             return Promise.resolve(props.meta?.contentObject ?? []);
           case 'meta/scripting/ivyTypes':

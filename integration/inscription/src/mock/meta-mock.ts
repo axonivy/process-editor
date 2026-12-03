@@ -13,6 +13,7 @@ import type {
   RoleMeta,
   VariableInfo
 } from '@axonivy/process-editor-inscription-protocol';
+import type { DeepPartial } from '@axonivy/process-editor-inscription-view/src/test-utils/type-utils';
 
 export namespace MetaMock {
   const USER_INFO_TYPE = [
@@ -348,21 +349,21 @@ export namespace MetaMock {
     }
   ];
 
-  export const PROGRAM_EDITOR: Group[] = [
+  export const PROGRAM_EDITOR: DeepPartial<Group>[] = [
     {
       name: 'Prompt',
       widgets: [
         {
           label: 'User',
           text: 'in.data',
-          widgetType: 'TEXT',
+          widgetType: 'MACRO',
           configKey: 'query',
           multiline: true
         },
         {
           label: 'System',
           text: 'in.system',
-          widgetType: 'TEXT',
+          widgetType: 'MACRO',
           configKey: 'system',
           multiline: false
         }
@@ -376,8 +377,7 @@ export namespace MetaMock {
           text: 'macronized',
           widgetType: 'SCRIPT',
           configKey: 'returnType',
-          requiredType: 'java.lang.Class',
-          multiline: false
+          requiredType: 'java.lang.Class'
         }
       ]
     },
@@ -412,9 +412,9 @@ export namespace MetaMock {
             }
           ],
           label: 'Tools',
+          action: { command: 'refreshTools', icon: 'plus', label: 'Refresh tools' },
           widgetType: 'MULTI_SELECT',
           configKey: 'tools',
-          multiline: false,
           help: 'Select the tools you want to use in your program. You can use the tools to get information about the user, the weather, or to perform web searches.'
         },
         {
@@ -425,7 +425,6 @@ export namespace MetaMock {
           label: 'Primary tool',
           widgetType: 'SELECT',
           configKey: 'primaryTool',
-          multiline: false,
           help: 'Choose the default tool.'
         }
       ]

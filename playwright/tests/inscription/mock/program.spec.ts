@@ -1,4 +1,4 @@
-import { test } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 import { openMockInscription } from '../../page-objects/inscription/inscription-view';
 
 test.describe('ProgramInterface', () => {
@@ -16,6 +16,15 @@ test.describe('ProgramInterface', () => {
     await configs.section('Model').open();
     const primaryTool = configs.select({ label: 'Primary tool' });
     await primaryTool.expectValue(/Balanced/);
+    const actionDialogPromise = page.waitForEvent('dialog').then(async dialog => {
+      const message = dialog.message();
+      await dialog.accept();
+      return message;
+    });
+    await page.getByRole('button', { name: 'Refresh tools' }).click();
+    const actionMessage = await actionDialogPromise;
+    expect(actionMessage).toContain('actionId: runAction');
+    expect(actionMessage).toContain('refreshTools');
     await primaryTool.choose('Precise - Prioritizes exact calculations');
     await primaryTool.expectValue(/Precise/);
 

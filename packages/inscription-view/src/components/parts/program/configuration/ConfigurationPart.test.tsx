@@ -1,7 +1,7 @@
-import type { ConfigurationData, ValidationResult } from '@axonivy/process-editor-inscription-protocol';
+import type { ConfigurationData, InscriptionActionArgs, ValidationResult } from '@axonivy/process-editor-inscription-protocol';
 import type { DeepPartial } from 'test-utils';
 import { customRender, customRenderHook, screen, userEvent } from 'test-utils';
-import { describe, expect, test } from 'vitest';
+import { describe, expect, test, vi } from 'vitest';
 import type { PartStateFlag } from '../../../editors/part/usePart';
 import { useConfigurationPart } from './ConfigurationPart';
 
@@ -11,16 +11,23 @@ const Part = () => {
 };
 
 describe('ConfigurationPart', () => {
-  function renderPart(data?: DeepPartial<ConfigurationData>) {
+  function renderPart(data?: DeepPartial<ConfigurationData>, action?: (args: InscriptionActionArgs) => void) {
     customRender(<Part />, {
       wrapperProps: {
         data: data && { config: data },
+        action,
         meta: {
           groups: [
             {
               name: 'Configuration',
               widgets: [
-                { configKey: 'directory', multiline: false, widgetType: 'TEXT', label: 'Directory', help: 'Path of directory to scan' },
+                {
+                  configKey: 'directory',
+                  multiline: false,
+                  widgetType: 'MACRO',
+                  label: 'Directory',
+                  help: 'Path of directory to scan'
+                },
                 {
                   configKey: 'language',
                   help: 'Choose a language',
@@ -29,10 +36,10 @@ describe('ConfigurationPart', () => {
                     { id: 'en', label: 'English', icon: '🇬🇧', description: 'English language' },
                     { id: 'de', label: 'German', icon: '', description: 'German language' }
                   ],
-                  multiline: false,
-                  widgetType: 'SELECT'
+                  widgetType: 'SELECT',
+                  action: { command: 'refreshLanguages', icon: 'Refresh', label: 'Refresh languages' }
                 },
-                { text: 'Multiline-Text', multiline: true, widgetType: 'LABEL' }
+                { text: 'Multiline-Text', multiline: true, widgetType: 'TEXT' }
               ]
             }
           ]
@@ -51,18 +58,26 @@ describe('ConfigurationPart', () => {
       userConfig: { directory: '/tmp/myDir' }
     });
     await screen.findByText('Directory');
-    expect(screen.getByLabelText('Directory')).toHaveValue('/tmp/myDir');
+    expect(screen.getByTestId('code-editor')).toHaveValue('/tmp/myDir');
   });
 
   test('single-select configuration', async () => {
     renderPart({ userConfig: { language: 'en' } });
 
-    const select = await screen.findByRole('combobox', { name: 'Language' });
+    const select = await screen.findByRole('combobox');
     expect(screen.getByText('Language')).toBeInTheDocument();
     expect(screen.getByText('Choose a language')).toBeInTheDocument();
     expect(select).toHaveTextContent('English');
     await userEvent.click(select);
     expect(screen.getByRole('option', { name: /German.*German language/ })).toBeInTheDocument();
+  });
+
+  test('widget action', async () => {
+    const action = vi.fn<(args: InscriptionActionArgs) => void>();
+    renderPart(undefined, action);
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Refresh languages' }));
+    expect(action).toHaveBeenCalledWith(expect.objectContaining({ actionId: 'runAction', payload: 'refreshLanguages' }));
   });
 
   function assertState(expectedState: PartStateFlag, data?: DeepPartial<ConfigurationData>, validation?: ValidationResult) {
