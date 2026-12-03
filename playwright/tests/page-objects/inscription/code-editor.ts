@@ -3,6 +3,7 @@ import { expect } from '@playwright/test';
 
 class CodeEditor {
   private readonly contentAssist: Locator;
+  private readonly quickFixes: Locator;
   readonly code: Locator;
   private readonly scriptArea: Locator;
 
@@ -13,6 +14,7 @@ class CodeEditor {
     readonly parentLocator: Locator
   ) {
     this.contentAssist = parentLocator.locator('div.suggest-widget');
+    this.quickFixes = parentLocator.locator('div.action-widget', { hasText: 'Quick Fix' });
     this.code = parentLocator.locator('div.code-input').first();
     this.scriptArea = parentLocator.locator('div.script-area');
   }
@@ -131,6 +133,26 @@ class CodeEditor {
       await this.contentAssist.getByRole('listitem', { name: expectedCompletion }).first().click();
     }
     await expect(this.contentAssist).toBeHidden();
+  }
+
+  async triggerQuickFixes(options?: { available: boolean }) {
+    await this.activate();
+    await expect(this.quickFixes).toBeHidden();
+    await this.page.keyboard.press('Control+.');
+    if (!options || options.available) {
+      await expect(this.quickFixes).toBeVisible();
+    } else {
+      await expect(this.parentLocator.locator('div.message', { hasText: 'No code actions available' })).toBeVisible();
+    }
+  }
+
+  async expectQuickFixesContain(quickFix: string) {
+    await expect(this.quickFixes).toContainText(quickFix);
+  }
+
+  async executeQuickFix(quickFix: string) {
+    // eslint-disable-next-line playwright/no-force-option
+    await this.quickFixes.getByText(quickFix, { exact: true }).click({ force: true });
   }
 }
 
