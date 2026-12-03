@@ -2,6 +2,7 @@ import { Emitter } from '@axonivy/jsonrpc';
 import type {
   ElementData,
   ElementType,
+  Group,
   InscriptionActionArgs,
   InscriptionClient,
   InscriptionData,
@@ -117,7 +118,7 @@ export class InscriptionClientMock implements InscriptionClient {
       case 'meta/process/outline':
         return Promise.resolve(MetaMock.OUTLINE);
       case 'meta/program/editor':
-        return Promise.resolve(MetaMock.PROGRAM_EDITOR);
+        return Promise.resolve(MetaMock.PROGRAM_EDITOR as Group[]);
       default:
         throw Error('mock meta path not programmed');
     }

@@ -8,8 +8,8 @@
 
 export type PID = string
 export type ContentObjectType = "STRING" | "FILE" | "FOLDER";
-export type Widget = Script | Label | Text | MultiSelect | Select;
-export type WidgetType = "TEXT" | "LABEL" | "SCRIPT" | "MULTI_SELECT" | "SELECT";
+export type Widget = Script | Text | Macro | MultiSelect | Select;
+export type WidgetType = "TEXT" | "MACRO" | "SCRIPT" | "MULTI_SELECT" | "SELECT";
 export type WfFieldType = "STRING" | "TEXT" | "NUMBER" | "TIMESTAMP";
 /**
  * Supports macros for dynamic content.
@@ -292,19 +292,25 @@ export interface Group {
   widgets: Widget[];
 }
 export interface Script {
+  action: WidgetAction;
   configKey: string;
   help: string;
   label: string;
-  multiline: boolean;
   requiredType: string;
   widgetType: WidgetType;
 }
-export interface Label {
+export interface WidgetAction {
+  command: string;
+  icon: string;
+  label: string;
+}
+export interface Text {
   multiline: boolean;
   text: string;
   widgetType: WidgetType;
 }
-export interface Text {
+export interface Macro {
+  action: WidgetAction;
   configKey: string;
   help: string;
   label: string;
@@ -312,11 +318,11 @@ export interface Text {
   widgetType: WidgetType;
 }
 export interface MultiSelect {
+  action: WidgetAction;
   configKey: string;
   help: string;
   items: SelectableItem[];
   label: string;
-  multiline: boolean;
   widgetType: WidgetType;
 }
 export interface SelectableItem {
@@ -326,11 +332,11 @@ export interface SelectableItem {
   label: string;
 }
 export interface Select {
+  action: WidgetAction;
   configKey: string;
   help: string;
   items: SelectableItem[];
   label: string;
-  multiline: boolean;
   widgetType: WidgetType;
 }
 export interface InscriptionRequest {

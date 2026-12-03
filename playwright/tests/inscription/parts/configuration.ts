@@ -18,8 +18,8 @@ class FilePickupStartEventBean extends Configuration {
 
   constructor(part: Part) {
     super(part);
-    this.path = this.section.macroInput('directory');
-    this.processAttribut = this.section.macroInput('processAttribute');
+    this.path = this.section.macroInput('Path of directory to scan');
+    this.processAttribut = this.section.macroInput('Process attribute to store the file in');
   }
 
   async fill() {
@@ -74,8 +74,8 @@ class FileIntermediateEventBean extends Configuration {
 
   constructor(part: Part) {
     super(part);
-    this.path = this.section.macroInput('directory');
-    this.eventId = this.section.macroInput('eventId');
+    this.path = this.section.macroInput('Path of directory to scan');
+    this.eventId = this.section.macroInput('Name of key that holds the event identifier');
   }
 
   override async fill() {

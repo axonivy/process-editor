@@ -1,16 +1,10 @@
-import type {
-  ConfigurationData,
-  MultiSelect,
-  Select,
-  Script,
-  Text,
-  Widget,
-  Label as WidgetLabel
-} from '@axonivy/process-editor-inscription-protocol';
+import type { ConfigurationData, Macro, MultiSelect, Script, Select, Text, Widget } from '@axonivy/process-editor-inscription-protocol';
 import { IVY_SCRIPT_TYPES } from '@axonivy/process-editor-inscription-protocol';
-import { Field, Label, Message } from '@axonivy/ui-components';
+import { BasicField, Button, Field, Message } from '@axonivy/ui-components';
 import { IvyIcons } from '@axonivy/ui-icons';
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useAction } from '../../../../context/useAction';
 import { useEditorContext } from '../../../../context/useEditorContext';
 import { useMeta } from '../../../../context/useMeta';
 import { useValidations } from '../../../../context/useValidation';
@@ -56,9 +50,7 @@ const ConfigurationPart = () => {
           <PathCollapsible label={group.name} defaultOpen={index === 0} path={'userConfig'} key={group.name}>
             {group.widgets.map((widget, wIndex) => (
               // eslint-disable-next-line @eslint-react/no-array-index-key
-              <Field className='configuration-widget' key={wIndex}>
-                <Widget widget={widget} />
-              </Field>
+              <Widget widget={widget} key={wIndex} />
             ))}
           </PathCollapsible>
         ))
@@ -69,12 +61,12 @@ const ConfigurationPart = () => {
 
 const Widget = ({ widget }: { widget: Widget }) => {
   const { config, updateUserConfig } = useConfigurationData();
-  if (isLabel(widget)) {
-    const message = widget.text;
+  if (isText(widget)) {
+    let message: ReactNode = widget.text;
 
     if (widget.multiline) {
-      const sentences = message.split('\n');
-      return (
+      const sentences = widget.text.split('\n');
+      message = (
         <div className='info-text'>
           {sentences.map((sentence, index) => (
             // eslint-disable-next-line @eslint-react/no-array-index-key
@@ -82,15 +74,17 @@ const Widget = ({ widget }: { widget: Widget }) => {
           ))}
         </div>
       );
-    } else {
-      return <div className='info-text'>{message}</div>;
     }
+    return (
+      <Field className='configuration-widget'>
+        <div className='info-text'>{message}</div>
+      </Field>
+    );
   }
   if (isScript(widget)) {
     const typeToUse = widget.requiredType || IVY_SCRIPT_TYPES.STRING;
     return (
-      <>
-        {widget.label && <Label>{widget.label}</Label>}
+      <ProgramInputWidget widget={widget}>
         <ScriptInput
           type={typeToUse}
           value={config.userConfig[widget.configKey] ?? ''}
@@ -98,15 +92,13 @@ const Widget = ({ widget }: { widget: Widget }) => {
           onChange={change => updateUserConfig(widget.configKey, change)}
           browsers={['attr', 'func', 'type', 'cms']}
         />
-        {widget.help && <Message message={widget.help} variant='info' />}
-      </>
+      </ProgramInputWidget>
     );
   }
-  if (isText(widget)) {
+  if (isMacro(widget)) {
     if (widget.multiline) {
       return (
-        <>
-          {widget.label && <Label>{widget.label}</Label>}
+        <ProgramInputWidget widget={widget}>
           <MacroArea
             value={config.userConfig[widget.configKey] ?? ''}
             aria-label={widget.configKey}
@@ -114,72 +106,90 @@ const Widget = ({ widget }: { widget: Widget }) => {
             onChange={change => updateUserConfig(widget.configKey, change)}
             browsers={['attr', 'func', 'cms']}
           />
-          {widget.help && <Message message={widget.help} variant='info' />}
-        </>
+        </ProgramInputWidget>
       );
     }
     return (
-      <>
-        {widget.label && <Label>{widget.label}</Label>}
+      <ProgramInputWidget widget={widget}>
         <MacroInput
           value={config.userConfig[widget.configKey] ?? ''}
           aria-label={widget.configKey}
           onChange={change => updateUserConfig(widget.configKey, change)}
           browsers={['attr', 'func', 'cms']}
         />
-        {widget.help && <Message message={widget.help} variant='info' />}
-      </>
+      </ProgramInputWidget>
     );
   }
   if (isMultiSelect(widget)) {
     const selectedValue = config.userConfig[widget.configKey] ?? '';
     const value = typeof selectedValue === 'string' && selectedValue.length > 0 ? selectedValue.split(',').map(v => v.trim()) : [];
     return (
-      <>
-        {widget.label && <Label>{widget.label}</Label>}
+      <ProgramInputWidget widget={widget}>
         <MultiSelectWidget
           value={value}
           onChange={change => updateUserConfig(widget.configKey, change.join(', '))}
           items={widget.items}
           configKey={widget.configKey}
         />
-        {widget.help && <Message message={widget.help} variant='info' />}
-      </>
+      </ProgramInputWidget>
     );
   }
   if (isSelect(widget)) {
     return (
-      <>
-        {widget.label && <Label>{widget.label}</Label>}
+      <ProgramInputWidget widget={widget}>
         <ProgramSelectWidget
-          value={typeof config.userConfig[widget.configKey] === 'string' ? config.userConfig[widget.configKey] as string : ''}
+          value={typeof config.userConfig[widget.configKey] === 'string' ? (config.userConfig[widget.configKey] as string) : ''}
           onChange={change => updateUserConfig(widget.configKey, change)}
           items={widget.items}
           configKey={widget.configKey}
         />
-        {widget.help && <Message message={widget.help} variant='info' />}
-      </>
+      </ProgramInputWidget>
     );
   }
   return null;
 };
 
-type LabelWidget = WidgetLabel & { widgetType: 'LABEL' };
-type ScriptWidget = Script & { widgetType: 'SCRIPT' };
+const ProgramInputWidget = ({
+  widget,
+  children
+}: {
+  widget: ScriptWidget | MacroWidget | MultiSelectWidgetType | SelectWidgetType;
+  children: ReactNode;
+}) => {
+  const runAction = useAction('runAction');
+  const action = widget.action;
+  return (
+    <BasicField
+      className='configuration-widget'
+      label={widget.label}
+      control={
+        action ? (
+          <Button icon={action.icon as IvyIcons} onClick={() => runAction(action.command)} title={action.label} aria-label={action.label} />
+        ) : undefined
+      }
+    >
+      {children}
+      {widget.help && <Message message={widget.help} variant='info' />}
+    </BasicField>
+  );
+};
+
 type TextWidget = Text & { widgetType: 'TEXT' };
+type ScriptWidget = Script & { widgetType: 'SCRIPT' };
+type MacroWidget = Macro & { widgetType: 'MACRO' };
 type MultiSelectWidgetType = MultiSelect & { widgetType: 'MULTI_SELECT' };
 type SelectWidgetType = Select & { widgetType: 'SELECT' };
 
-function isLabel(object: Widget): object is LabelWidget {
-  return object.widgetType === 'LABEL';
+function isText(object: Widget): object is TextWidget {
+  return object.widgetType === 'TEXT';
 }
 
 function isScript(object: Widget): object is ScriptWidget {
   return object.widgetType === 'SCRIPT';
 }
 
-function isText(object: Widget): object is TextWidget {
-  return object.widgetType === 'TEXT';
+function isMacro(object: Widget): object is MacroWidget {
+  return object.widgetType === 'MACRO';
 }
 
 function isMultiSelect(object: Widget): object is MultiSelectWidgetType {
