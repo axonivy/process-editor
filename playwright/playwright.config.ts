@@ -4,6 +4,28 @@ const STANDALONE_URL = process.env.CI ? 'http://localhost:4000' : 'http://localh
 const VIEWER_URL = process.env.CI ? 'http://localhost:4001' : 'http://localhost:3001';
 const INSCRIPTION_URL = process.env.CI ? 'http://localhost:4003' : 'http://localhost:3003';
 const REPORT_DIR = process.env.REPORT_DIR ? `${process.env.REPORT_DIR}/` : '';
+const selectedProject = process.argv.find(arg => arg.startsWith('--project='))?.slice('--project='.length);
+
+const standaloneWebServer = {
+  command: `pnpm run --filter @axonivy/process-editor-standalone ${process.env.CI ? 'serve' : 'dev'}`,
+  url: STANDALONE_URL,
+  reuseExistingServer: !process.env.CI
+};
+const viewerWebServer = {
+  command: `pnpm run --filter @axonivy/process-editor-viewer ${process.env.CI ? 'serve' : 'dev'}`,
+  url: VIEWER_URL,
+  reuseExistingServer: !process.env.CI
+};
+const inscriptionWebServer = {
+  command: `pnpm run --filter @axonivy/process-editor-inscription-standalone ${process.env.CI ? 'serve' : 'dev'}`,
+  url: INSCRIPTION_URL,
+  reuseExistingServer: !process.env.CI
+};
+const webServers = selectedProject === 'screenshots-process'
+  ? [standaloneWebServer]
+  : selectedProject === 'screenshots-inscription'
+    ? [inscriptionWebServer]
+    : [standaloneWebServer, viewerWebServer, inscriptionWebServer];
 
 export default defineConfig({
   timeout: 1000 * (process.env.CI ? 60 : 30),
@@ -16,23 +38,7 @@ export default defineConfig({
     trace: 'retain-on-failure',
     headless: true
   },
-  webServer: [
-    {
-      command: `pnpm run --filter @axonivy/process-editor-standalone ${process.env.CI ? 'serve' : 'dev'}`,
-      url: STANDALONE_URL,
-      reuseExistingServer: !process.env.CI
-    },
-    {
-      command: `pnpm run --filter @axonivy/process-editor-viewer ${process.env.CI ? 'serve' : 'dev'}`,
-      url: VIEWER_URL,
-      reuseExistingServer: !process.env.CI
-    },
-    {
-      command: `pnpm run --filter @axonivy/process-editor-inscription-standalone ${process.env.CI ? 'serve' : 'dev'}`,
-      url: INSCRIPTION_URL,
-      reuseExistingServer: !process.env.CI
-    }
-  ],
+  webServer: webServers,
   globalSetup: './tests/global.setup',
   projects: [
     { name: 'standalone-chrome', use: { ...devices['Desktop Chrome'], baseURL: STANDALONE_URL }, testDir: './tests/standalone' },
