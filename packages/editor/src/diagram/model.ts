@@ -297,6 +297,8 @@ export class Edge extends GEdge implements WithEditableLabel, Executable {
   }
 }
 
+export const MULTILINE_LABEL_LINE_HEIGHT = 16;
+
 export class MulitlineEditLabel extends GLabel implements EditableLabel {
   static override readonly DEFAULT_FEATURES = [fadeFeature, editLabelFeature];
   readonly isMultiLine = true;
@@ -312,9 +314,9 @@ export class MulitlineEditLabel extends GLabel implements EditableLabel {
 
   get labelBounds(): Bounds {
     const font = this.font();
-    const lines = this.text.split('\n');
+    const lines = this.text.split(/\r\n?|\n/u);
     const textWidth = Math.max(...lines.map(line => this.textWidth(line, font)));
-    const textHeight = 14 * lines.length;
+    const textHeight = MULTILINE_LABEL_LINE_HEIGHT * lines.length;
     return { x: -textWidth / 2, y: 0, width: textWidth, height: textHeight };
   }
 
