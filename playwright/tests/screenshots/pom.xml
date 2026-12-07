@@ -19,6 +19,43 @@
   <build>
     <plugins>
       <plugin>
+        <artifactId>maven-antrun-plugin</artifactId>
+        <version>3.1.0</version>
+        <executions>
+          <execution>
+            <id>require-screenshots</id>
+            <phase>prepare-package</phase>
+            <goals>
+              <goal>run</goal>
+            </goals>
+            <configuration>
+              <target>
+                <resourcecount property="process.screenshot.count">
+                  <fileset dir="${project.basedir}/../../process-test-project/target/screenshots" erroronmissingdir="false">
+                    <include name="**/*.png" />
+                  </fileset>
+                </resourcecount>
+                <fail message="No process editor screenshots found; refusing to create the screenshots ZIP.">
+                  <condition>
+                    <equals arg1="${process.screenshot.count}" arg2="0" />
+                  </condition>
+                </fail>
+                <resourcecount property="inscription.screenshot.count">
+                  <fileset dir="${project.basedir}/../../inscription-test-project/target/screenshots" erroronmissingdir="false">
+                    <include name="**/*.png" />
+                  </fileset>
+                </resourcecount>
+                <fail message="No inscription screenshots found; refusing to create the screenshots ZIP.">
+                  <condition>
+                    <equals arg1="${inscription.screenshot.count}" arg2="0" />
+                  </condition>
+                </fail>
+              </target>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
         <artifactId>maven-assembly-plugin</artifactId>
         <version>3.1.0</version>
 
