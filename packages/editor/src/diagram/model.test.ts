@@ -1,7 +1,7 @@
 import { GEdge, GModelRoot } from '@eclipse-glsp/client';
 import { describe, expect, test } from 'vitest';
 
-import { ActivityNode, Edge, EndEventNode, EventNode, StartEventNode } from './model';
+import { ActivityNode, Edge, EndEventNode, EventNode, MulitlineEditLabel, MULTILINE_LABEL_LINE_HEIGHT, StartEventNode } from './model';
 
 describe('EventNodes', () => {
   const routable = new GEdge();
@@ -42,6 +42,15 @@ function createEdgeModel(): Edge {
   edge.targetId = target.id;
   return edge;
 }
+
+describe('Multiline labels', () => {
+  test('bounds provide enough height for every line, including CRLF text', () => {
+    const label = new MulitlineEditLabel();
+    label.text = 'first\r\nsecond';
+
+    expect(label.labelBounds.height).toBe(2 * MULTILINE_LABEL_LINE_HEIGHT);
+  });
+});
 
 describe('Edges', () => {
   test('Bounds of empty edge are equals empty bounds', () => {

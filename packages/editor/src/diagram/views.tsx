@@ -22,7 +22,7 @@ import {
 } from '@eclipse-glsp/client';
 import { injectable } from 'inversify';
 import { h, type VNode } from 'snabbdom';
-import { Edge, MulitlineEditLabel } from './model';
+import { Edge, MULTILINE_LABEL_LINE_HEIGHT, MulitlineEditLabel } from './model';
 
 import { isLaneResizable, type LaneResizable } from '../lanes/model';
 import { ActivityTypes } from './view-types';
@@ -31,7 +31,7 @@ import { ActivityTypes } from './view-types';
 export class ForeignLabelView implements IView {
   render(model: MulitlineEditLabel, context: RenderingContext): VNode {
     const labelBounds = model.labelBounds;
-    const lines = model.text.split(/\r?\n/u);
+    const lines = model.text.split(/\r\n?|\n/u);
     const lineBreakContents = lines.flatMap((line, index) => {
       return index < lines.length - 1 ? [line, h('br')] : [line];
     });
@@ -39,7 +39,7 @@ export class ForeignLabelView implements IView {
       'div',
       {
         style: {
-          height: `${labelBounds.height}px`
+          lineHeight: `${MULTILINE_LABEL_LINE_HEIGHT}px`
         }
       },
       lineBreakContents
