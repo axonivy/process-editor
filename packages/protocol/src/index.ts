@@ -1,3 +1,4 @@
+export * from './action/activate-program-start';
 export * from './action/animate';
 export * from './action/auto-align';
 export * from './action/boundary';

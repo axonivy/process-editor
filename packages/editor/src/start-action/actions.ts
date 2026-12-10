@@ -1,4 +1,4 @@
-import { SearchProcessCallersAction, StartProcessAction } from '@axonivy/process-editor-protocol';
+import { ActivateProgramStartAction, SearchProcessCallersAction, StartProcessAction } from '@axonivy/process-editor-protocol';
 import { IvyIcons } from '@axonivy/ui-icons';
 import { GArgument, GModelElement } from '@eclipse-glsp/client';
 import { t } from 'i18next';
@@ -21,6 +21,25 @@ export class StarProcessQuickActionProvider extends SingleQuickActionProvider {
         location: 'Left',
         sorting: 'A',
         action: StartProcessAction.create(element.id, processStartUri),
+        readonlySupport: true,
+        shortcut: 'KeyX',
+        removeSelection: true
+      };
+    }
+    return undefined;
+  }
+}
+
+@injectable()
+export class ActivateProgramStartQuickActionProvider extends SingleQuickActionProvider {
+  singleQuickAction(element: GModelElement): QuickAction | undefined {
+    if (element instanceof StartEventNode && element.type === EventStartTypes.START_PROGRAM) {
+      return {
+        icon: IvyIcons.Play,
+        title: t('quickAction.activateProgramStart', { hotkey: 'X' }),
+        location: 'Left',
+        sorting: 'A',
+        action: ActivateProgramStartAction.create(element.id),
         readonlySupport: true,
         shortcut: 'KeyX',
         removeSelection: true
