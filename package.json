@@ -39,14 +39,14 @@
     "@lerna-lite/cli": "^5.9.0",
     "@lerna-lite/publish": "^5.9.0",
     "@lerna-lite/version": "^5.9.0",
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.11",
     "@typescript/native": "npm:typescript@^7.0.2",
-    "i18next-cli": "^1.91.3",
-    "prettier": "^3.10.1",
+    "i18next-cli": "^1.96.1",
+    "prettier": "^3.10.2",
     "rimraf": "^6.1.4",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
-    "vite": "^8.3.8",
-    "vitest": "^5.1.1"
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
   },
   "prettier": "@axonivy/prettier-config"
 }
