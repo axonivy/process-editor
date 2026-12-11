@@ -55,7 +55,7 @@ describe('DatabaseSelect', () => {
           pid: '',
           project: 'baseProject'
         },
-        payload: '{"project":"project1"}'
+        payload: '{"project":"project1","selection":"test"}'
       });
     });
   });
