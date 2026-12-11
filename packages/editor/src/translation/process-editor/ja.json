@@ -437,6 +437,7 @@
   "quickAction": {
     "autoAlign": "自動位置合わせ ({{hotkey}})",
     "bend": "折れ線にする ({{hotkey}})",
+    "activateProgramStart": "プログラム開始を有効にする ({{hotkey}})",
     "color": "色を選択する",
     "connect": "接続",
     "createLane": "レーンを作成",
