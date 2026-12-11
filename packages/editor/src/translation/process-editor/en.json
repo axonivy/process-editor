@@ -435,6 +435,7 @@
     "script": "Script"
   },
   "quickAction": {
+    "activateProgramStart": "Activate Program Start ({{hotkey}})",
     "autoAlign": "Auto Align ({{hotkey}})",
     "bend": "Bend ({{hotkey}})",
     "color": "Select color",
@@ -451,7 +452,6 @@
     "searchCallers": "Search callers of this process ({{hotkey}})",
     "selectType": "Select Activity Type",
     "startProcess": "Start Process ({{hotkey}})",
-    "activateProgramStart": "Activate Program Start ({{hotkey}})",
     "straighten": "Straighten ({{hotkey}})",
     "toggleBreakpoint": "Toggle Breakpoint ({{hotkey}})",
     "unwrap": "Unwrap embedded subprocess ({{hotkey}})",

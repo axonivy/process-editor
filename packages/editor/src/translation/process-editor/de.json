@@ -435,9 +435,9 @@
     "script": "Skript"
   },
   "quickAction": {
+    "activateProgramStart": "Programmstart aktivieren ({{hotkey}})",
     "autoAlign": "Automatisch ausrichten ({{hotkey}})",
     "bend": "Biegen ({{hotkey}})",
-    "activateProgramStart": "Programmstart aktivieren ({{hotkey}})",
     "color": "Farbe auswählen",
     "connect": "Verbinden",
     "createLane": "Lane erstellen",
