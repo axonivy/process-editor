@@ -28,7 +28,7 @@ export const DatabaseSelect = () => {
     {
       label: t('part.db.clientOpen'),
       icon: IvyIcons.GoToSource,
-      action: () => openAction(selectedItem.project ? { project: selectedItem.project } : undefined)
+      action: () => openAction(selectedItem.project ? { project: selectedItem.project, selection: selectedItem.value } : undefined)
     },
     { label: t('part.db.clientCreate'), icon: IvyIcons.Plus, action: () => newAction() }
   ];
