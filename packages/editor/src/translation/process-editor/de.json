@@ -435,6 +435,7 @@
     "script": "Skript"
   },
   "quickAction": {
+    "activateProgramStart": "Programmstart aktivieren ({{hotkey}})",
     "autoAlign": "Automatisch ausrichten ({{hotkey}})",
     "bend": "Biegen ({{hotkey}})",
     "color": "Farbe auswählen",
