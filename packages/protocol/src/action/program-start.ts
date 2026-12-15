@@ -35,3 +35,19 @@ export namespace ProgramStartActivatedAction {
     };
   }
 }
+
+export interface ProgramStartActivationClearAction extends Action {
+  kind: typeof ProgramStartActivationClearAction.KIND;
+}
+
+export namespace ProgramStartActivationClearAction {
+  export const KIND = 'programStartActivationClear';
+
+  export function is(object: unknown): object is ProgramStartActivationClearAction {
+    return Action.hasKind(object, KIND);
+  }
+
+  export function create(): ProgramStartActivationClearAction {
+    return { kind: KIND };
+  }
+}

@@ -13,7 +13,7 @@ import {
 import { Container, injectable } from 'inversify';
 import { beforeEach, describe, expect, test } from 'vitest';
 
-import { ProgramStartActivatedAction } from '@axonivy/process-editor-protocol';
+import { ProgramStartActivatedAction, ProgramStartActivationClearAction } from '@axonivy/process-editor-protocol';
 import { createTestContainer } from '../utils/test-utils';
 import { ProgramStartActivatedActionHandler } from './action-handler';
 import { ProgramStartActivatedFeedbackAction, ProgramStartActivatedFeedbackCommand } from './feedback-action';
@@ -32,6 +32,7 @@ function createContainer(): Container {
   const container = createTestContainer();
   container.bind(ProgramStartActivatedActionHandler).toSelf().inSingletonScope();
   configureActionHandler(container, ProgramStartActivatedAction.KIND, ProgramStartActivatedActionHandler);
+  configureActionHandler(container, ProgramStartActivationClearAction.KIND, ProgramStartActivatedActionHandler);
   configureCommand(container, ProgramStartActivatedFeedbackCommandMock);
   return container;
 }
@@ -53,7 +54,27 @@ describe('ProgramStartActivatedActionHandler', () => {
 
     const feedbacks = feedbackDispatcher.getRegisteredFeedback();
     expect(feedbacks).to.have.lengthOf(1);
-    expect(feedbacks[0]).toMatchObject({ kind: ProgramStartActivatedFeedbackCommand.KIND, elementId: 'foo' });
+    expect(feedbacks[0]).toMatchObject({ kind: ProgramStartActivatedFeedbackCommand.KIND, activatedIDs: ['foo'] });
+  });
+
+  test('clears activation feedback for all activated elements', async () => {
+    const first = new GChildElement();
+    first.id = 'foo';
+    const second = new GChildElement();
+    second.id = 'bar';
+    root.add(first);
+    root.add(second);
+
+    await actionDispatcher.dispatch(ProgramStartActivatedAction.create('foo'));
+    await actionDispatcher.dispatch(ProgramStartActivatedAction.create('bar'));
+    expect(first.cssClasses).to.include(ProgramStartActivatedFeedbackCommand.CSS_CLASS);
+    expect(second.cssClasses).to.include(ProgramStartActivatedFeedbackCommand.CSS_CLASS);
+
+    await actionDispatcher.dispatch(ProgramStartActivationClearAction.create());
+
+    expect(first.cssClasses).to.not.include(ProgramStartActivatedFeedbackCommand.CSS_CLASS);
+    expect(second.cssClasses).to.not.include(ProgramStartActivatedFeedbackCommand.CSS_CLASS);
+    expect(feedbackDispatcher.getRegisteredFeedback()).toHaveLength(0);
   });
 
   test('sets the activated css class on the element', async () => {
@@ -61,7 +82,7 @@ describe('ProgramStartActivatedActionHandler', () => {
     element.id = 'foo';
     root.add(element);
 
-    await actionDispatcher.dispatch(ProgramStartActivatedFeedbackAction.create('foo'));
+    await actionDispatcher.dispatch(ProgramStartActivatedFeedbackAction.create({ activatedIDs: ['foo'] }));
     expect(element.cssClasses).to.include(ProgramStartActivatedFeedbackCommand.CSS_CLASS);
   });
 });

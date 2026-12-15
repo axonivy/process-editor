@@ -12,14 +12,15 @@ import { inject, injectable } from 'inversify';
 
 export interface ProgramStartActivatedFeedbackAction extends Action {
   kind: typeof ProgramStartActivatedFeedbackCommand.KIND;
-  elementId: string;
+  activatedIDs: string[];
+  deActivatedIDs?: string[];
 }
 
 export namespace ProgramStartActivatedFeedbackAction {
-  export function create(elementId: string): ProgramStartActivatedFeedbackAction {
+  export function create(options: { activatedIDs: string[]; deActivatedIDs?: string[] }): ProgramStartActivatedFeedbackAction {
     return {
       kind: ProgramStartActivatedFeedbackCommand.KIND,
-      elementId
+      ...options
     };
   }
 }
@@ -29,30 +30,45 @@ export class ProgramStartActivatedFeedbackCommand extends Command {
   static readonly KIND = 'programStartActivatedFeedback';
   static readonly CSS_CLASS = 'activated';
 
-  protected activatedElement?: GChildElement;
+  protected activated: GChildElement[] = [];
+  protected deactivated: GChildElement[] = [];
 
   constructor(@inject(TYPES.Action) protected readonly action: ProgramStartActivatedFeedbackAction) {
     super();
   }
 
   execute(context: CommandExecutionContext): GModelRoot {
-    const element = context.root.index.getById(this.action.elementId);
-    if (element instanceof GChildElement) {
-      this.activatedElement = element;
-    }
+    this.action.activatedIDs.forEach(id => {
+      const element = context.root.index.getById(id);
+      if (element instanceof GChildElement) {
+        this.activated.push(element);
+      }
+    });
+    this.action.deActivatedIDs?.forEach(id => {
+      const element = context.root.index.getById(id);
+      if (element instanceof GChildElement) {
+        this.deactivated.push(element);
+      }
+    });
     return this.redo(context);
   }
 
   undo(context: CommandExecutionContext): GModelRoot {
-    if (this.activatedElement) {
-      removeCssClasses(this.activatedElement, ProgramStartActivatedFeedbackCommand.CSS_CLASS);
+    for (const element of this.activated) {
+      removeCssClasses(element, ProgramStartActivatedFeedbackCommand.CSS_CLASS);
+    }
+    for (const element of this.deactivated) {
+      addCssClasses(element, ProgramStartActivatedFeedbackCommand.CSS_CLASS);
     }
     return context.root;
   }
 
   redo(context: CommandExecutionContext): GModelRoot {
-    if (this.activatedElement) {
-      addCssClasses(this.activatedElement, ProgramStartActivatedFeedbackCommand.CSS_CLASS);
+    for (const element of this.deactivated) {
+      removeCssClasses(element, ProgramStartActivatedFeedbackCommand.CSS_CLASS);
+    }
+    for (const element of this.activated) {
+      addCssClasses(element, ProgramStartActivatedFeedbackCommand.CSS_CLASS);
     }
     return context.root;
   }
