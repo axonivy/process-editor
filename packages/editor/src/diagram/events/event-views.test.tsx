@@ -152,6 +152,25 @@ describe('EventNodeView', () => {
     expect(toHTML(view)).to.contains(executionBadge);
   });
 
+  test('render activated program start badge when it has no execution count', () => {
+    const start = graph.index.getById('startProgram') as EventNode;
+    start.cssClasses = ['activated'];
+    const view = viewRegistry.get(EventStartTypes.START_PROGRAM).render(start, context);
+
+    expect(toHTML(view)).to.contains('<rect class="activated-badge"');
+    expect(toHTML(view)).to.contains('<path class="activated-badge-icon"');
+  });
+
+  test('execution count badge takes precedence over activated program start badge', () => {
+    const start = graph.index.getById('startProgram') as EventNode;
+    start.cssClasses = ['activated'];
+    start.executionCount = 3;
+    const view = viewRegistry.get(EventStartTypes.START_PROGRAM).render(start, context);
+
+    expect(toHTML(view)).to.contains('<rect class="execution-badge"');
+    expect(toHTML(view)).to.not.contains('<rect class="activated-badge"');
+  });
+
   test('render with color', () => {
     const signal = graph.index.getById('boundarySignal') as EventNode;
     signal.args = { color: 'red' };

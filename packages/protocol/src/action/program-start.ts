@@ -1,4 +1,4 @@
-import { Action } from '@eclipse-glsp/protocol';
+import { Action, hasStringProp } from '@eclipse-glsp/protocol';
 
 export interface ActivateProgramStartAction extends Action {
   kind: typeof ActivateProgramStartAction.KIND;
@@ -23,6 +23,10 @@ export interface ProgramStartActivatedAction extends Action {
 
 export namespace ProgramStartActivatedAction {
   export const KIND = 'programStartActivated';
+
+  export function is(object: unknown): object is ProgramStartActivatedAction {
+    return Action.hasKind(object, KIND) && hasStringProp(object, 'elementId');
+  }
 
   export function create(elementId: string): ProgramStartActivatedAction {
     return {

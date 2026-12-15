@@ -34,7 +34,7 @@
         "link" : "eventLink.ivp"
       },
       "visual" : {
-        "at" : { "x" : 336, "y" : 144 },
+        "at" : { "x" : 320, "y" : 144 },
         "labelOffset" : { "x" : 13, "y" : 33 }
       }
     }, {
