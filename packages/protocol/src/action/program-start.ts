@@ -41,7 +41,7 @@ export interface ProgramStartActivationClearAction extends Action {
 }
 
 export namespace ProgramStartActivationClearAction {
-  export const KIND = 'programStartActivationClear';
+  export const KIND = 'programStartActivationClearAction';
 
   export function is(object: unknown): object is ProgramStartActivationClearAction {
     return Action.hasKind(object, KIND);
