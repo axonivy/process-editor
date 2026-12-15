@@ -15,3 +15,19 @@ export namespace ActivateProgramStartAction {
     };
   }
 }
+
+export interface ProgramStartActivatedAction extends Action {
+  kind: typeof ProgramStartActivatedAction.KIND;
+  elementId: string;
+}
+
+export namespace ProgramStartActivatedAction {
+  export const KIND = 'programStartActivated';
+
+  export function create(elementId: string): ProgramStartActivatedAction {
+    return {
+      kind: KIND,
+      elementId
+    };
+  }
+}

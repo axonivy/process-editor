@@ -54,6 +54,9 @@ text.execution-text {
 .stopped .execution-text {
   fill: var(--glsp-execution-stopped);
 }
+.animate > .sprotty-node {
+  animation: shadow-pulse 1s 1 ease-in-out;
+}
 
 @keyframes shadow-pulse {
   0% {

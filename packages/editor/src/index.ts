@@ -8,6 +8,7 @@ export { default as ivyLaneModule } from './lanes/di.config';
 export { default as ivyOpenDataClassModule } from './open-dataclass/di.config';
 export { default as ivyOpenFormModule } from './open-form/di.config';
 export { default as ivyGoToSourceModule } from './open-source/di.config';
+export { default as ivyProgramStartActionModule } from './program-start/di.config';
 export { default as ivyStartActionModule } from './start-action/di.config';
 export { default as ivyThemeModule } from './theme/di.config';
 export { ivyChangeBoundsToolModule, ivyExportModule } from './tools/di.config';

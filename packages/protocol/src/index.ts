@@ -1,4 +1,3 @@
-export * from './action/activate-program-start';
 export * from './action/animate';
 export * from './action/auto-align';
 export * from './action/boundary';
@@ -17,6 +16,7 @@ export * from './action/message';
 export * from './action/model';
 export * from './action/outline';
 export * from './action/palette-items';
+export * from './action/program-start';
 export * from './action/start';
 export * from './action/theme';
 export * from './action/types';
