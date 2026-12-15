@@ -158,6 +158,7 @@ describe('EventNodeView', () => {
     const view = viewRegistry.get(EventStartTypes.START_PROGRAM).render(start, context);
 
     expect(toHTML(view)).to.contains('<rect class="activated-badge"');
+    expect(toHTML(view)).to.contains('<circle class="activated-badge-icon"');
     expect(toHTML(view)).to.contains('<path class="activated-badge-icon"');
   });
 

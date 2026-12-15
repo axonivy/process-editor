@@ -16,7 +16,8 @@ export function createProgramStartActivatedBadge(node: EventNode, width: number)
   return (
     <g>
       <rect class-activated-badge rx='7' ry='7' x={width - 11} y={-7} width={22} height={14} />
-      <path class-activated-badge-icon d={`M ${width - 3.5} 0 L ${width - 1} 2.5 L ${width + 4} -3`} />
+      <circle class-activated-badge-icon cx={width} cy={0} r={4} />
+      <path class-activated-badge-icon d={`M ${width} -2 V 0 L ${width + 2} 1.5`} />
     </g>
   );
 }
