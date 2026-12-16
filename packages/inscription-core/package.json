@@ -17,10 +17,10 @@
     "@axonivy/process-editor-inscription-protocol": "workspace:~"
   },
   "peerDependencies": {
-    "@axonivy/jsonrpc": "~14.0.3-next"
+    "@axonivy/jsonrpc": "~14.0.4-next"
   },
   "devDependencies": {
-    "@axonivy/jsonrpc": "next-14.0.3"
+    "@axonivy/jsonrpc": "next-14.0.4"
   },
   "type": "module",
   "types": "lib/index",
