@@ -141,7 +141,7 @@ describe('CustomFieldTable', () => {
             pid: '',
             project: 'baseProject'
           },
-          payload: ''
+          payload: '{"project":"baseProject","selection":"field1"}'
         });
       });
 
@@ -157,7 +157,7 @@ describe('CustomFieldTable', () => {
             pid: '',
             project: 'baseProject'
           },
-          payload: '{"project":"project0"}'
+          payload: '{"project":"project0","selection":"predefinedField0"}'
         });
       });
     });
