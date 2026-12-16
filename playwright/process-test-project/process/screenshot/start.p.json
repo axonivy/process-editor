@@ -29,12 +29,12 @@
       "config" : {
         "javaClass" : "ch.ivyteam.ivy.process.eventstart.beans.TimerBean",
         "userConfig" : {
-          "time" : "5"
+          "time" : "\"15 10 * * MON\""
         },
         "link" : "eventLink.ivp"
       },
       "visual" : {
-        "at" : { "x" : 312, "y" : 168 },
+        "at" : { "x" : 320, "y" : 80 },
         "labelOffset" : { "x" : 13, "y" : 33 }
       }
     }, {
