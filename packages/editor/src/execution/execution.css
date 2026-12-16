@@ -2,6 +2,9 @@
 .executed > .sprotty-node:not(.selected) {
   stroke: var(--glsp-execution) !important;
 }
+.activated > .sprotty-node:not(.selected) {
+  stroke: var(--glsp-execution) !important;
+}
 .executed.last > .sprotty-node {
   filter: drop-shadow(0px 0px 5px var(--glsp-execution));
 }
@@ -42,6 +45,17 @@
 }
 .stopped .execution-badge {
   stroke: var(--glsp-execution-stopped);
+}
+.activated .activated-badge {
+  fill: var(--glsp-node);
+  stroke: var(--glsp-execution);
+}
+.activated .activated-badge-icon {
+  fill: none;
+  stroke: var(--glsp-execution);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
 }
 text.execution-text {
   fill: var(--glsp-execution);

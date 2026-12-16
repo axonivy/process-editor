@@ -3,6 +3,7 @@ import { CircularNodeView, type IActionDispatcher, type RenderingContext, TYPES,
 import { inject, injectable, optional } from 'inversify';
 import type { VNode } from 'snabbdom';
 import { createExecutionBadge } from '../../execution/views';
+import { createProgramStartActivatedBadge } from '../../program-start/activated-badge';
 
 import { CustomIconToggleActionHandler } from '../../ui-tools/tool-bar/options/action-handler';
 import { getIconDecorator } from '../icon/views';
@@ -31,6 +32,7 @@ export class EventNodeView extends CircularNodeView {
         {getIconDecorator(this.customIconHandler?.isShowCustomIcons ? node.customIcon : node.type, radius, node.color)}
         {context.renderChildren(node)}
         {createExecutionBadge(this.actionDispatcher, node, 2 * radius)}
+        {createProgramStartActivatedBadge(node, 2 * radius)}
       </g>
     );
   }

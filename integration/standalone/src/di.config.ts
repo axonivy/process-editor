@@ -3,6 +3,7 @@ import {
   IVY_ACCESSIBILITY_MODULES,
   ivyBreakpointModule,
   ivyHistoryModule,
+  ivyProgramStartActionModule,
   ivyStandaloneCopyPasteModule,
   ivyThemeModule
 } from '@axonivy/process-editor';
@@ -36,6 +37,7 @@ export default function createContainer(options: IvyDiagramOptions): Container {
     ivyStandaloneBreakpointModule,
     ivyStandaloneCopyPasteModule,
     ivyStandaloneStartProcessModule,
+    ivyProgramStartActionModule,
     ivyThemeModule,
     ivyReactQueryDevToolsModule,
     ivyBreakpointModule,
