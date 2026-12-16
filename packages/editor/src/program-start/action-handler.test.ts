@@ -14,7 +14,10 @@ import { Container, injectable } from 'inversify';
 import { beforeEach, describe, expect, test } from 'vitest';
 
 import { ProgramStartActivatedAction, ProgramStartActivationClearAction } from '@axonivy/process-editor-protocol';
+import { StartEventNode } from '../diagram/model';
+import { EventStartTypes } from '../diagram/view-types';
 import { createTestContainer } from '../utils/test-utils';
+import { ActivateProgramStartQuickActionProvider } from './actions';
 import { ProgramStartActivatedActionHandler } from './action-handler';
 import { ProgramStartActivatedFeedbackAction, ProgramStartActivatedFeedbackCommand } from './feedback-action';
 
@@ -78,11 +81,17 @@ describe('ProgramStartActivatedActionHandler', () => {
   });
 
   test('sets the activated css class on the element', async () => {
-    const element = new GChildElement();
+    const element = new StartEventNode();
     element.id = 'foo';
+    element.type = EventStartTypes.START_PROGRAM;
     root.add(element);
+    const quickActionProvider = new ActivateProgramStartQuickActionProvider();
 
+    expect(quickActionProvider.singleQuickAction(element)?.location).toBe('Left');
+    expect(quickActionProvider.singleQuickAction(element)?.shortcut).toBe('KeyX');
     await actionDispatcher.dispatch(ProgramStartActivatedFeedbackAction.create({ activatedIDs: ['foo'] }));
     expect(element.cssClasses).to.include(ProgramStartActivatedFeedbackCommand.CSS_CLASS);
+    expect(quickActionProvider.singleQuickAction(element)?.location).toBe('Hidden');
+    expect(quickActionProvider.singleQuickAction(element)?.shortcut).toBeUndefined();
   });
 });
