@@ -139,7 +139,7 @@ describe('StartCustomFieldTable', () => {
             pid: '',
             project: 'baseProject'
           },
-          payload: '{"project":"baseProject","selection":"field1"}'
+          payload: '{"project":"baseProject","selection":"field1","section":"Starts"}'
         });
       });
 
@@ -155,7 +155,7 @@ describe('StartCustomFieldTable', () => {
             pid: '',
             project: 'baseProject'
           },
-          payload: '{"project":"project0","selection":"predefinedField0"}'
+          payload: '{"project":"project0","selection":"predefinedField0","section":"Starts"}'
         });
       });
     });

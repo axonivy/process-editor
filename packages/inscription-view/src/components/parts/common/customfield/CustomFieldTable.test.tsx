@@ -1,4 +1,4 @@
-import type { WfCustomField } from '@axonivy/process-editor-inscription-protocol';
+import type { WfCustomField, WorkflowType } from '@axonivy/process-editor-inscription-protocol';
 import { ComboboxUtil, customRender, screen, TableUtil, userEvent } from 'test-utils';
 import { describe, expect, test, vi } from 'vitest';
 import CustomFieldTable from './CustomFieldTable';
@@ -9,12 +9,12 @@ describe('CustomFieldTable', () => {
     { name: 'number', type: 'NUMBER', value: '1' },
     { name: 'predefinedField0', type: 'STRING', value: 'predefinedValue0' }
   ];
-  async function renderTable(action?: () => void): Promise<{
+  async function renderTable(action?: () => void, type: WorkflowType = 'CASE'): Promise<{
     data: () => WfCustomField[];
     rerender: () => void;
   }> {
     let data: WfCustomField[] = customFields;
-    const view = customRender(<CustomFieldTable data={data} onChange={change => (data = change)} type='CASE' />, {
+    const view = customRender(<CustomFieldTable data={data} onChange={change => (data = change)} type={type} />, {
       wrapperProps: {
         elementContext: { app: '', pid: '', project: 'baseProject' },
         action,
@@ -45,7 +45,7 @@ describe('CustomFieldTable', () => {
 
     return {
       data: () => data,
-      rerender: () => view.rerender(<CustomFieldTable data={data} onChange={change => (data = change)} type='CASE' />)
+      rerender: () => view.rerender(<CustomFieldTable data={data} onChange={change => (data = change)} type={type} />)
     };
   }
 
@@ -129,9 +129,12 @@ describe('CustomFieldTable', () => {
     });
 
     describe('selection', () => {
-      test('not predefined', async () => {
+      test.each([
+        ['CASE', 'Cases'],
+        ['TASK', 'Tasks']
+      ] as const)('not predefined for %s', async (type, section) => {
         const action = vi.fn();
-        await renderTable(action);
+        await renderTable(action, type);
         await userEvent.click(screen.getByRole('cell', { name: 'field1' }));
         await userEvent.click(screen.getByRole('button', { name: 'Open custom field configuration' }));
         expect(action).toHaveBeenCalledWith({
@@ -141,13 +144,16 @@ describe('CustomFieldTable', () => {
             pid: '',
             project: 'baseProject'
           },
-          payload: '{"project":"baseProject","selection":"field1"}'
+          payload: `{"project":"baseProject","selection":"field1","section":"${section}"}`
         });
       });
 
-      test('predefined', async () => {
+      test.each([
+        ['CASE', 'Cases'],
+        ['TASK', 'Tasks']
+      ] as const)('predefined for %s', async (type, section) => {
         const action = vi.fn();
-        await renderTable(action);
+        await renderTable(action, type);
         await userEvent.click(screen.getByRole('cell', { name: 'predefinedField0' }));
         await userEvent.click(screen.getByRole('button', { name: 'Open custom field configuration' }));
         expect(action).toHaveBeenCalledWith({
@@ -157,7 +163,7 @@ describe('CustomFieldTable', () => {
             pid: '',
             project: 'baseProject'
           },
-          payload: '{"project":"project0","selection":"predefinedField0"}'
+          payload: `{"project":"project0","selection":"predefinedField0","section":"${section}"}`
         });
       });
     });

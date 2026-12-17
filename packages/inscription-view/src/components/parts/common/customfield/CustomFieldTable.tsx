@@ -32,6 +32,12 @@ type CustomFieldTableProps = {
 
 const EMPTY_WFCUSTOMFIELD: WfCustomField = { name: '', type: 'STRING', value: '' } as const;
 
+const CUSTOM_FIELD_SECTIONS: Record<WorkflowType, string> = {
+  START: 'Starts',
+  TASK: 'Tasks',
+  CASE: 'Cases'
+};
+
 const { columnHelper } = dataTableHelper<WfCustomField>();
 
 const CustomFieldTable = ({ data, onChange, type }: CustomFieldTableProps) => {
@@ -100,7 +106,8 @@ const CustomFieldTable = ({ data, onChange, type }: CustomFieldTableProps) => {
     if (selectedRow) {
       openAction({
         project: project ?? elementContext.project,
-        selection: selectedRow.original.name
+        selection: selectedRow.original.name,
+        section: CUSTOM_FIELD_SECTIONS[type]
       });
       return;
     }

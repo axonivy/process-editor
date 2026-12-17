@@ -92,6 +92,7 @@ export type InscriptionActionArgsPayload = OpenActionPayload;
 export interface OpenActionPayload {
   project: string;
   selection?: string;
+  section?: string;
 }
 export const isOpenActionPayload = (obj: unknown): obj is OpenActionPayload => {
   return (
@@ -99,6 +100,7 @@ export const isOpenActionPayload = (obj: unknown): obj is OpenActionPayload => {
     obj !== null &&
     'project' in obj &&
     typeof obj.project === 'string' &&
-    ('selection' in obj ? typeof obj.selection === 'string' : true)
+    ('selection' in obj ? typeof obj.selection === 'string' : true) &&
+    ('section' in obj ? typeof obj.section === 'string' : true)
   );
 };
