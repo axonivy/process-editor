@@ -335,7 +335,6 @@
         }
       },
       "javaClass": "Java クラス",
-      "javaClassCreate": "Java クラスを新規作成",
       "javaClassOpen": "Java クラス構成を開く",
       "start": {
         "title": "Java Bean"

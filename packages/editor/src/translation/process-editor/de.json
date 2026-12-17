@@ -335,7 +335,6 @@
         }
       },
       "javaClass": "Java-Klasse",
-      "javaClassCreate": "Neue Java-Klasse erstellen",
       "javaClassOpen": "Java-Klassenkonfiguration öffnen",
       "start": {
         "title": "Java Bean"

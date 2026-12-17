@@ -72,7 +72,6 @@ export interface InscriptionActionArgs {
   actionId:
     | 'newHtmlDialog'
     | 'newProcess'
-    | 'newProgram'
     | 'newRestClient'
     | 'newWebServiceClient'
     | 'newDatabaseConfig'
