@@ -31,14 +31,12 @@ const JavaClassSelector = ({ javaClass, onChange, type }: JavaClassSelectorProps
     package: javaClass.packageName
   }));
 
-  const newAction = useAction('newProgram');
   const openAction = useAction('openProgram');
   const openJavaClassConfig: FieldsetControl = {
     label: t('part.program.javaClassOpen'),
     icon: IvyIcons.GoToSource,
     action: () => openAction(javaClass)
   };
-  const createJavaClass: FieldsetControl = { label: t('part.program.javaClassCreate'), icon: IvyIcons.Plus, action: () => newAction() };
 
   const comboboxItem = (item: JavaClassItem) => {
     const tooltip = `${item.value}`;
@@ -53,12 +51,7 @@ const JavaClassSelector = ({ javaClass, onChange, type }: JavaClassSelectorProps
   };
 
   return (
-    <PathCollapsible
-      label={t('part.program.javaClass')}
-      path='javaClass'
-      controls={[openJavaClassConfig, createJavaClass]}
-      defaultOpen={true}
-    >
+    <PathCollapsible label={t('part.program.javaClass')} path='javaClass' controls={[openJavaClassConfig]} defaultOpen={true}>
       <ValidationFieldset>
         <Combobox value={javaClass} onChange={item => onChange(item)} items={javaClassItems} comboboxItem={comboboxItem} />
       </ValidationFieldset>
