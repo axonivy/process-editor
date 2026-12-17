@@ -62,7 +62,8 @@ const StartCustomFieldTable = ({ data, onChange }: StartCustomFieldTableProps) =
     if (selectedRow) {
       openAction({
         project: project ?? elementContext.project,
-        selection: selectedRow.original.name
+        selection: selectedRow.original.name,
+        section: 'Starts'
       });
       return;
     }
