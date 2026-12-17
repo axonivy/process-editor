@@ -24,7 +24,7 @@ const { columnHelper } = dataTableHelper<StartCustomStartField>();
 
 const StartCustomFieldTable = ({ data, onChange }: StartCustomFieldTableProps) => {
   const { t } = useTranslation();
-  const { context } = useEditorContext();
+  const { context, elementContext } = useEditorContext();
   const predefinedCustomField: Array<PredefinedCustomField> = useMeta('meta/workflow/customFields', { context, type: 'START' }, []).data;
 
   const columns = useMemo(
@@ -57,6 +57,16 @@ const StartCustomFieldTable = ({ data, onChange }: StartCustomFieldTableProps) =
   const openAction = useAction('openCustomField');
   const action = () => {
     const project = resolveProject(table, predefinedCustomField);
+    const selectedRow = table.getSelectedRowModel().rows[0];
+
+    if (selectedRow) {
+      openAction({
+        project: project ?? elementContext.project,
+        selection: selectedRow.original.name
+      });
+      return;
+    }
+
     openAction(project ? { project } : undefined);
   };
   const tableActions = selectedRowActions();

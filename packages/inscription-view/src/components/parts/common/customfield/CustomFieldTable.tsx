@@ -38,7 +38,7 @@ const CustomFieldTable = ({ data, onChange, type }: CustomFieldTableProps) => {
   const { t } = useTranslation();
   const items = useMemo<SelectItem[]>(() => Object.entries(CUSTOM_FIELD_TYPE).map(([value, label]) => ({ label, value })), []);
 
-  const { context } = useEditorContext();
+  const { context, elementContext } = useEditorContext();
 
   const predefinedCustomField: Array<PredefinedCustomField> = useMeta('meta/workflow/customFields', { context, type: type }, []).data;
 
@@ -95,6 +95,16 @@ const CustomFieldTable = ({ data, onChange, type }: CustomFieldTableProps) => {
   const openAction = useAction('openCustomField');
   const action = () => {
     const project = resolveProject(table, predefinedCustomField);
+    const selectedRow = table.getSelectedRowModel().rows[0];
+
+    if (selectedRow) {
+      openAction({
+        project: project ?? elementContext.project,
+        selection: selectedRow.original.name
+      });
+      return;
+    }
+
     openAction(project ? { project } : undefined);
   };
 
