@@ -8,7 +8,7 @@ import { EventStartTypes } from '../diagram/view-types';
 import { type QuickAction, SingleQuickActionProvider } from '../ui-tools/quick-action/quick-action';
 
 @injectable()
-export class StarProcessQuickActionProvider extends SingleQuickActionProvider {
+export class StartProcessQuickActionProvider extends SingleQuickActionProvider {
   singleQuickAction(element: GModelElement): QuickAction | undefined {
     if (element instanceof StartEventNode && element.type === EventStartTypes.START) {
       const processStartUri = GArgument.getString(element, 'processStartUri');
