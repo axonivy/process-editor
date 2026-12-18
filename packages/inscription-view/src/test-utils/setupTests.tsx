@@ -11,6 +11,16 @@ import { afterEach, vi } from 'vitest';
 
 afterEach(() => cleanup());
 
+// JSDOM does not calculate layout. Base UI hides anchored popups when the anchor has no rect,
+// so provide a minimal visible rect for select triggers and tag anchors in unit tests.
+const getBoundingClientRect = HTMLElement.prototype.getBoundingClientRect;
+vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (this: HTMLElement) {
+  if (this.getAttribute('role') === 'combobox' || this.classList.contains('tag')) {
+    return new DOMRect(0, 0, 100, 32);
+  }
+  return getBoundingClientRect.call(this);
+});
+
 //@ts-ignore
 global.IntersectionObserver = class IntersectionObserver {
   observe() {

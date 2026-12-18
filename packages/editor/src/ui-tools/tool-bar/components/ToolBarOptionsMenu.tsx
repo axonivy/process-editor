@@ -13,20 +13,13 @@ interface ToolBarOptionsMenuProps {
   actionDispatcher: IActionDispatcher;
 }
 
-export const ToolBarOptions = ({
-  closeMenu,
-  restoreFocus,
-  ...props
-}: { closeMenu: () => void; restoreFocus: () => void } & ToolBarOptionsMenuProps) => (
+export const ToolBarOptions = ({ restoreFocus, anchor, ...props }: ToolBarOptionsMenuProps & { restoreFocus: () => void; anchor?: HTMLElement }) => (
   <PopoverContent
     className={'tool-bar-options-content'}
     sideOffset={12}
     collisionPadding={4}
-    onEscapeKeyDown={closeMenu}
-    onCloseAutoFocus={event => {
-      event.preventDefault();
-      restoreFocus();
-    }}
+    anchor={anchor}
+    finalFocus={() => restoreFocus()}
   >
     <PopoverArrow />
     <ToolBarOptionsMenu {...props} />

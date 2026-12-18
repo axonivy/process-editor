@@ -31,10 +31,17 @@ export const HistoryPopover = ({ bounds, containerElement, ...props }: HistoryPo
     return <PinnedHistory>{history}</PinnedHistory>;
   }
   return (
-    <Popover open={true}>
+    <Popover
+      modal={false}
+      open={true}
+      onOpenChange={(open, event) => {
+        if (!open && event.reason === 'escape-key') props.closeHistory();
+      }}
+    >
       <PopoverAnchor asChild>
         <div
           style={{
+            position: 'absolute',
             top: `${bounds.y - 6}px`,
             left: `${bounds.x - 6}px`,
             height: `${bounds.height + 12}px`,
@@ -45,11 +52,10 @@ export const HistoryPopover = ({ bounds, containerElement, ...props }: HistoryPo
       <PopoverContent
         side='bottom'
         align='center'
-        sideOffset={10}
+        sideOffset={20}
         collisionPadding={8}
-        container={containerElement}
         collisionBoundary={containerElement}
-        onEscapeKeyDown={props.closeHistory}
+        container={containerElement}
       >
         {history}
       </PopoverContent>

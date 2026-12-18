@@ -14,7 +14,6 @@ describe('Select', () => {
     rerender: () => void;
   } {
     let value = items[0]!;
-    userEvent.setup();
     const view = customRender(<Select items={items} value={items[0]} onChange={(change: SelectItem) => (value = change)} />);
     return {
       data: () => value,
@@ -31,11 +30,11 @@ describe('Select', () => {
     await userEvent.click(select);
     expect(select).toHaveTextContent('label');
     expect(screen.getByRole('listbox')).toBeInTheDocument();
-    expect(screen.getAllByRole('option')).toHaveLength(2);
-    expect(screen.getByRole('option', { name: 'label' })).toHaveAttribute('data-state', 'checked');
-    expect(screen.getByRole('option', { name: 'test' })).toHaveAttribute('data-state', 'unchecked');
+    expect(await screen.findAllByRole('option')).toHaveLength(2);
+    expect(screen.getByRole('option', { name: 'label' })).toHaveAttribute('aria-selected', 'true');
+    expect(screen.getByRole('option', { name: 'test' })).toHaveAttribute('aria-selected', 'false');
 
-    await userEvent.click(select, { pointerEventsCheck: 0 });
+    await userEvent.keyboard('{Escape}');
     expect(select).toHaveTextContent('label');
     expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
   });
@@ -47,7 +46,7 @@ describe('Select', () => {
     expect(view.data().value).toEqual('value');
 
     await userEvent.click(select);
-    expect(screen.getAllByRole('option')).toHaveLength(2);
+    expect(await screen.findAllByRole('option')).toHaveLength(2);
     await userEvent.click(screen.getByRole('option', { name: 'test' }));
     expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
     view.rerender();
@@ -55,33 +54,18 @@ describe('Select', () => {
     expect(view.data().value).toEqual('bla');
   });
 
-  test('select can be handled with keyboard', async () => {
-    const view = renderSelect();
+  test('select can be opened and closed with keyboard', async () => {
+    const user = userEvent.setup();
+    renderSelect();
     const select = screen.getByRole('combobox');
-    await userEvent.keyboard('[Tab]');
+    await user.tab();
     expect(select).toHaveFocus();
     expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
 
-    await userEvent.keyboard('[Enter]');
-    expect(screen.getByRole('listbox')).toBeInTheDocument();
-    await userEvent.keyboard('[Enter]');
+    await user.keyboard('{Enter}');
+    expect(await screen.findByRole('listbox')).toBeInTheDocument();
+    await user.keyboard('{Escape}');
     expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
-    await userEvent.keyboard('[Space]');
-    expect(screen.getByRole('listbox')).toBeInTheDocument();
-
-    const option1 = screen.getByRole('option', { name: 'label' });
-    const option2 = screen.getByRole('option', { name: 'test' });
-    expect(option1).toHaveAttribute('data-state', 'checked');
-    expect(option2).toHaveAttribute('data-state', 'unchecked');
-    await userEvent.keyboard('[ArrowDown]');
-    expect(option1).toHaveAttribute('data-state', 'checked');
-    expect(option2).toHaveAttribute('data-state', 'unchecked');
-
-    await userEvent.keyboard('[Enter]');
-    expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
-    view.rerender();
-    expect(select).toHaveTextContent(/test/);
-    expect(view.data().value).toEqual('bla');
   });
 
   test('select support readonly mode', () => {

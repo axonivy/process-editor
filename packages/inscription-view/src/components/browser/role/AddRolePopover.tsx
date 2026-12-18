@@ -59,6 +59,7 @@ export const AddRolePopover = ({
 
   return (
     <Popover
+      modal={false}
       open={open}
       onOpenChange={e => {
         setOpen(e);
