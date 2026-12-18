@@ -14,7 +14,7 @@ export class ActivateProgramStartQuickActionProvider extends SingleQuickActionPr
     if (element instanceof StartEventNode && element.type === EventStartTypes.START_PROGRAM) {
       const activated = element.cssClasses?.includes(ProgramStartActivatedFeedbackCommand.CSS_CLASS) ?? false;
       return {
-        icon: IvyIcons.Play,
+        icon: IvyIcons.ClockPlay,
         title: t('quickAction.activateProgramStart', { hotkey: 'X' }),
         location: activated ? 'Hidden' : 'Left',
         sorting: 'A',
