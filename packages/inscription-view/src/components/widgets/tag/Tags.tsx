@@ -110,7 +110,7 @@ const Tags = (props: {
 
   return (
     <>
-      <Popover open={isOpen}>
+      <Popover open={isOpen} modal={false}>
         <div className='tags'>
           {props.tags.map(tag => (
             <div key={tag} className='added-tag' role='gridcell'>
@@ -142,12 +142,11 @@ const Tags = (props: {
                     disabled={readonly}
                     hidden={!props.customValues}
                     className='new-tag-input'
-                    {...getInputProps()}
+                    {...getInputProps({ ref: inputRef })}
                     onFocus={() => {
                       openMenu();
                       setAddValue('');
                     }}
-                    ref={inputRef}
                     value={addValue}
                     aria-label={t('tags.newTag')}
                   />
@@ -156,7 +155,7 @@ const Tags = (props: {
             </PopoverAnchor>
 
             <div {...getMenuProps()} className='combobox-menu'>
-              <PopoverContent onOpenAutoFocus={e => e.preventDefault()} hidden={dropDownTags.length === 0}>
+              <PopoverContent initialFocus={false} hidden={dropDownTags.length === 0}>
                 {dropDownTags.map((item, index) => (
                   <Flex
                     gap={2}

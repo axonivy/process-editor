@@ -41,7 +41,13 @@ export const QuickActionUI: React.FC<QuickActionUIProps> = ({
   }
 
   return (
-    <Popover open={Bounds.isValid(bounds)}>
+    <Popover
+      modal={false}
+      open={Bounds.isValid(bounds)}
+      onOpenChange={open => {
+        if (!open) closeMenu();
+      }}
+    >
       <PopoverAnchor asChild>
         <div
           className='quick-action-selection-box'
@@ -60,10 +66,9 @@ export const QuickActionUI: React.FC<QuickActionUIProps> = ({
         align='center'
         sideOffset={10}
         collisionPadding={8}
-        onOpenAutoFocus={e => e.preventDefault()}
-        onEscapeKeyDown={closeMenu}
+        initialFocus={false}
+        collisionBoundary={container ?? undefined}
         container={container}
-        collisionBoundary={container}
       >
         <Flex direction='column' alignItems='center'>
           <Flex className='quick-actions-bar shadow-lg' gap={4}>

@@ -94,6 +94,7 @@ describe('CustomFieldTable', () => {
 
     const type = screen.getAllByRole('combobox')[1]!;
     await userEvent.click(type);
+    await screen.findByRole('option', { name: 'Text' });
     await userEvent.keyboard('[ArrowDown][Enter]');
 
     expect(view.data()).toEqual([

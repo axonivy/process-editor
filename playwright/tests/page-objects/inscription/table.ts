@@ -98,6 +98,10 @@ export class Row {
   }
 
   async remove(withoutHeader?: boolean) {
+    const expandedCombobox = this.locator.getByRole('combobox', { expanded: true }).first();
+    if (await expandedCombobox.count()) {
+      await expandedCombobox.press('Escape');
+    }
     await this.locator.click();
     await this.page.keyboard.press('Escape');
     await this.page.getByRole('button', { name: 'Remove row' }).click();

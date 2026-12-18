@@ -32,7 +32,7 @@ class General extends PartObject {
   async fill() {
     await this.nameSection.expectIsOpen();
     if (!this.nameDisabled) {
-      await this.displayName.fill('test name');
+      await this.displayName.fill('testName');
     }
     await this.description.fill('test desc');
     await this.meansDocumentsSection.toggle();
@@ -46,7 +46,7 @@ class General extends PartObject {
 
   async assertFill() {
     if (!this.nameDisabled) {
-      await this.displayName.expectValue('test name');
+      await this.displayName.expectValue('testName');
     }
     await this.description.expectValue('test desc');
     await this.documents.expectRowCount(1);

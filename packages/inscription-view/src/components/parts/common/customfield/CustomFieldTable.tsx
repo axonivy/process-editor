@@ -62,7 +62,7 @@ const CustomFieldTable = ({ data, onChange, type }: CustomFieldTableProps) => {
         }),
         columnHelper.accessor('type', {
           header: ({ column }) => <SortableHeader column={column} name={t('common.label.type')} />,
-          cell: cell => <SelectCell cell={cell} items={items} />
+          cell: cell => <SelectCell cell={cell} items={items} modal={false} />
         }),
         columnHelper.accessor('value', {
           header: ({ column }) => <SortableHeader column={column} name={t('label.expression')} />,

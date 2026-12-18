@@ -1,6 +1,6 @@
 // @jsxRuntime automatic
 import { UpdatePaletteItems } from '@axonivy/process-editor-protocol';
-import { Flex, Popover, PopoverAnchor, PopoverArrow, PopoverContent, Toolbar } from '@axonivy/ui-components';
+import { Flex, Popover, PopoverArrow, PopoverContent, Toolbar } from '@axonivy/ui-components';
 import {
   Action,
   DisposableCollection,
@@ -106,22 +106,26 @@ export class ToolBar extends ReactUIExtension implements IActionHandler, IEditMo
         </Flex>
 
         {/* Dynamic popover for menu items and options */}
-        <Popover open={this.activeMenuAction !== undefined}>
-          <PopoverAnchor
-            style={{ display: 'none' }}
-            virtualRef={this.lastMenuButtonClickEvent?.reference ? { current: this.lastMenuButtonClickEvent.reference } : undefined}
-          />
+        <Popover
+          modal={false}
+          open={this.activeMenuAction !== undefined}
+          onOpenChange={(open, event) => {
+            const anchor = this.lastMenuButtonClickEvent?.reference;
+            const target = event.event.target;
+            const relatedTarget = event.event instanceof FocusEvent ? event.event.relatedTarget : undefined;
+            const focusOnAnchor = anchor && [target, relatedTarget].some(node => node instanceof Node && anchor.contains(node));
+            if (!open && event.reason !== 'escape-key' && focusOnAnchor) return;
+            if (!open) this.closeMenu();
+          }}
+        >
           {this.activeMenuAction && ShowToolBarMenuAction.is(this.activeMenuAction) && (
             <PopoverContent
               className={'tool-bar-menu'}
               sideOffset={8}
               collisionPadding={4}
+              finalFocus={() => this.restoreFocusOnDiagram()}
+              anchor={this.lastMenuButtonClickEvent?.reference}
               ref={ref => ref?.parentElement?.querySelector('input')?.focus()}
-              onEscapeKeyDown={() => this.closeMenu()}
-              onCloseAutoFocus={event => {
-                event.preventDefault();
-                this.restoreFocusOnDiagram();
-              }}
             >
               <PopoverArrow />
               <ToolBarPaletteMenu
@@ -135,8 +139,8 @@ export class ToolBar extends ReactUIExtension implements IActionHandler, IEditMo
             <ToolBarOptions
               action={this.activeMenuAction}
               actionDispatcher={this.actionDispatcher}
-              closeMenu={() => this.closeMenu()}
               restoreFocus={() => this.restoreFocusOnDiagram()}
+              anchor={this.lastMenuButtonClickEvent?.reference}
             />
           )}
         </Popover>
@@ -165,9 +169,16 @@ export class ToolBar extends ReactUIExtension implements IActionHandler, IEditMo
   }
 
   protected handleToolbarButtonClicked(evt: ToolBarButtonClickEvent): void {
-    this.actionDispatcher.dispatch(evt.source.action());
     if (evt.source.switchFocus) {
       this.changeActiveButton(evt);
+    }
+    const action = evt.source.action();
+    if (ShowToolBarMenuAction.is(action)) {
+      void this.toggleToolBarMenu(action);
+    } else if (ShowToolBarOptionsMenuAction.is(action)) {
+      this.toggleOptionsMenu(action);
+    } else {
+      this.actionDispatcher.dispatch(action);
     }
   }
 
