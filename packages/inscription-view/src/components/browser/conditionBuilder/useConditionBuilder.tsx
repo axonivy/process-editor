@@ -14,19 +14,18 @@ export const useConditionBuilder = (): UseBrowserImplReturnValue => {
   return {
     id: CONDITION_BUILDER_ID,
     name: t('browser.condition.title'),
-    content: <ConditionBrowser value={value.value} onChange={setValue} />,
-    accept: () => value,
+    browser: <ConditionBrowser onChange={setValue} />,
+    applyModifier: () => value,
+    infoProvider: () => value.value,
     icon: IvyIcons.Process
   };
 };
 
 type ConditionBrowserProps = {
-  value: string;
   onChange: (value: BrowserValue) => void;
 };
 
-const ConditionBrowser = ({ value, onChange }: ConditionBrowserProps) => {
-  const { t } = useTranslation();
+const ConditionBrowser = ({ onChange }: ConditionBrowserProps) => {
   return (
     <>
       <ConditionBuilder
@@ -36,10 +35,6 @@ const ConditionBrowser = ({ value, onChange }: ConditionBrowserProps) => {
         operators={operators}
         argumentInput={(value, onChange) => <InputWithBrowser value={value} onChange={onChange} browsers={['attr']} style={{ flex: 1 }} />}
       />
-      <pre className='browser-helptext'>
-        <b>{t('browser.condition.info')}</b>
-        <code>{value}</code>
-      </pre>
     </>
   );
 };

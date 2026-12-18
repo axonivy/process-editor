@@ -70,6 +70,14 @@
       "button": "Vollbild Code-Editor",
       "title": "Code"
     },
+    "dialog": {
+      "code": {
+        "description": "Wählen Sie unten einen Eintrag aus, um ihn an der aktuellen Cursorposition einzufügen.",
+        "title": "In Code einfügen"
+      },
+      "description": "Durchsuchen Sie die verfügbaren Optionen und wählen Sie eine zur Verwendung im aktuellen Feld aus.",
+      "title": "Eintrag auswählen"
+    },
     "condition": {
       "info": "Generierte Bedingung",
       "title": "Bedingung"
@@ -88,6 +96,7 @@
       "add": "Rolle zu {{role}} hinzufügen",
       "addFailed": "Hinzufügen der neuen Rolle fehlgeschlagen",
       "addSuccess": "Rolle erfolgreich hinzugefügt",
+      "description": "Verfügbare Rollen durchsuchen und die gewünschte Rolle auswählen.",
       "message": {
         "newRoleAlreadyExists": "Eine Rolle mit diesem Namen existiert bereits"
       },

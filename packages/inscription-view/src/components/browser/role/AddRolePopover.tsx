@@ -1,4 +1,3 @@
-import type { RoleMeta } from '@axonivy/process-editor-inscription-protocol';
 import {
   BasicField,
   Button,
@@ -10,6 +9,7 @@ import {
   PopoverContent,
   PopoverTrigger,
   toast,
+  type BrowserNode,
   type DataTableFeatures
 } from '@axonivy/ui-components';
 import { IvyIcons } from '@axonivy/ui-icons';
@@ -29,7 +29,7 @@ export const AddRolePopover = ({
   setAddedRoleName
 }: {
   value: string;
-  table: Table<DataTableFeatures, RoleMeta>;
+  table: Table<DataTableFeatures, BrowserNode>;
   setAddedRoleName: (value: string) => void;
 }) => {
   const { t } = useTranslation();

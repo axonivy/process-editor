@@ -1,78 +1,103 @@
-import { Button } from '@axonivy/ui-components';
+import { BasicDialogHeader, BrowsersView, Button, Dialog, DialogContent, DialogTrigger } from '@axonivy/ui-components';
 import { IvyIcons } from '@axonivy/ui-icons';
-import { Dialog, DialogTrigger } from '@radix-ui/react-dialog';
-import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAttributeBrowser } from './attribute/AttributeBrowser';
-import BrowserBody from './BrowserBody';
-import { useCmsBrowser, type CmsOptions } from './cms/CmsBrowser';
+import { CMS_BROWSER_ID, useCmsBrowser, type CmsOptions } from './cms/CmsBrowser';
 import { useConditionBuilder } from './conditionBuilder/useConditionBuilder';
 import { useFuncBrowser } from './function/FunctionBrowser';
 import { useRoleBrowser, type RoleOptions } from './role/RoleBrowser';
 import { useTableColBrowser } from './tableCol/TableColBrowser';
 import { useTypeBrowser } from './type/TypeBrowser';
-import type { BrowserType, BrowserValue, UseBrowserReturnValue } from './useBrowser';
+import type { BrowserType, BrowserValue, UseBrowserImplReturnValue, UseBrowserReturnValue } from './useBrowser';
 
 type BrowserProps = UseBrowserReturnValue & {
   types: BrowserType[];
   accept: (value: BrowserValue, type: BrowserType) => void;
   location: string;
+  headerTitle?: string;
+  headerDescription?: string;
   cmsOptions?: CmsOptions;
   roleOptions?: RoleOptions;
   initSearchFilter?: () => string;
 };
 
-const Browser = ({ open, onOpenChange, types, accept, location, cmsOptions, roleOptions, initSearchFilter }: BrowserProps) => {
+const Browser = ({
+  open,
+  onOpenChange,
+  types,
+  accept,
+  location,
+  headerTitle,
+  headerDescription,
+  cmsOptions,
+  roleOptions,
+  initSearchFilter
+}: BrowserProps) => {
   const { t } = useTranslation();
-  const [active, setActive] = useState<BrowserType>(types[0] ?? 'attr');
-  const [disableApply, setDisableApply] = useState(false);
-
-  const acceptBrowser = () => {
-    accept(allBrowsers.find(browser => browser.id === active)?.accept() ?? { value: '' }, active);
-  };
-
-  const onRowDoubleClick = () => {
-    onOpenChange(false);
-    acceptBrowser();
-  };
-
-  const attrBrowser = useAttributeBrowser(onRowDoubleClick, location);
-  const cmsBrowser = useCmsBrowser(onRowDoubleClick, location, setDisableApply, cmsOptions);
-  const funcBrowser = useFuncBrowser(onRowDoubleClick);
-  const typeBrowser = useTypeBrowser(
-    onRowDoubleClick,
-    initSearchFilter
-      ? initSearchFilter
-      : () => {
-          return '';
-        },
-    location
-  );
-  const tableColBrowser = useTableColBrowser(onRowDoubleClick);
-  const roleBrowser = useRoleBrowser(onRowDoubleClick, roleOptions);
+  const attrBrowser = useAttributeBrowser(location);
+  const cmsBrowser = useCmsBrowser(location, cmsOptions);
+  const funcBrowser = useFuncBrowser();
+  const typeBrowser = useTypeBrowser(initSearchFilter ?? (() => ''), location);
+  const tableColBrowser = useTableColBrowser();
+  const roleBrowser = useRoleBrowser(roleOptions);
   const conditionBuilder = useConditionBuilder();
 
-  const allBrowsers = [conditionBuilder, attrBrowser, cmsBrowser, funcBrowser, typeBrowser, tableColBrowser, roleBrowser];
+  const allBrowsers: UseBrowserImplReturnValue[] = [
+    conditionBuilder,
+    attrBrowser,
+    cmsBrowser,
+    funcBrowser,
+    typeBrowser,
+    tableColBrowser,
+    roleBrowser
+  ];
+  const browsers = types
+    .map(type => allBrowsers.find(browser => browser.id === type))
+    .filter((browser): browser is UseBrowserImplReturnValue => browser !== undefined);
+  const isCodeLocation = location.includes('code');
+  const singleBrowserName = browsers.length === 1 ? browsers[0]?.name : undefined;
+  const dialogTitle =
+    headerTitle ?? (isCodeLocation ? t('browser.dialog.code.title') : (singleBrowserName ?? t('browser.dialog.title')));
+  const dialogDescription =
+    headerDescription ?? t(isCodeLocation ? 'browser.dialog.code.description' : 'browser.dialog.description');
 
-  const tabs = allBrowsers.filter(browser => types.includes(browser.id));
+  const applyBrowser = (name: string, result?: BrowserValue) => {
+    const browser = browsers.find(candidate => candidate.name === name);
+    if (!browser) {
+      throw new Error(`Unknown browser: ${name}`);
+    }
+    if (browser.id === CMS_BROWSER_ID && result !== undefined && isCmsFolder(result.data)) {
+      return;
+    }
+    onOpenChange(false);
+    if (result !== undefined) {
+      accept(result, browser.id);
+    }
+  };
 
   return (
-    <>
-      <Dialog open={open} onOpenChange={onOpenChange} modal={false}>
-        <DialogTrigger asChild>
-          <Button icon={IvyIcons.ListSearch} aria-label={t('common.label.browser')} title={t('common.label.browser')} />
-        </DialogTrigger>
-        <BrowserBody
-          activeTab={active}
-          onTabsChange={change => setActive(change as BrowserType)}
-          onApply={() => acceptBrowser()}
-          open={open}
-          tabs={tabs}
-          disableApply={disableApply}
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogTrigger asChild>
+        <Button icon={IvyIcons.ListSearch} aria-label={t('common.label.browser')} title={t('common.label.browser')} />
+      </DialogTrigger>
+      <DialogContent className='browser-content' style={{ height: '80vh' }}>
+        <BasicDialogHeader title={dialogTitle} description={dialogDescription} />
+        <BrowsersView
+          browsers={browsers}
+          apply={applyBrowser}
+          options={{
+            search: { placeholder: t('common.label.search') },
+            applyBtn: { label: t('common.label.apply') },
+            cancelBtn: { label: t('common.label.cancel') }
+          }}
         />
-      </Dialog>
-    </>
+      </DialogContent>
+    </Dialog>
   );
+};
+
+const isCmsFolder = (data: unknown): boolean => {
+  return typeof data === 'object' && data !== null && 'type' in data && data.type === 'FOLDER';
 };
 
 export default Browser;
