@@ -1,4 +1,5 @@
 import { useField } from '@axonivy/ui-components';
+import { useTranslation } from 'react-i18next';
 import { usePath } from '../../../context/usePath';
 import { MAXIMIZED_MONACO_OPTIONS, MonacoEditorUtil } from '../../../monaco/monaco-editor-util';
 import type { monaco } from '../../../monaco/monaco-modules';
@@ -18,6 +19,7 @@ type ScriptAreaProps = CodeEditorAreaProps & {
 };
 
 export const ScriptArea = ({ maximizeState, ...props }: ScriptAreaProps) => {
+  const { t } = useTranslation();
   const browser = useBrowser();
   const { setEditor, modifyEditor, getMonacoSelection, getSelectionRange } = useMonacoEditor();
   const path = usePath();
@@ -50,7 +52,15 @@ export const ScriptArea = ({ maximizeState, ...props }: ScriptAreaProps) => {
             options={MAXIMIZED_MONACO_OPTIONS}
             onMountFuncs={[setEditor, keyActionMountFunc, MonacoEditorUtil.keyActionEscShiftTab]}
           />
-          <Browser {...browser} types={props.browsers} accept={modifyEditor} location={path} initSearchFilter={getMonacoSelection} />
+          <Browser
+            {...browser}
+            types={props.browsers}
+            accept={modifyEditor}
+            location={path}
+            initSearchFilter={getMonacoSelection}
+            headerTitle={t('browser.dialog.code.title')}
+            headerDescription={t('browser.dialog.code.description')}
+          />
         </div>
       )}
     </>

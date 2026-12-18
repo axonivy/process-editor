@@ -1,85 +1,39 @@
 import type { ContentObject, ContentObjectType } from '@axonivy/process-editor-inscription-protocol';
-import { Button, dataTreeHelper, Flex, Message, SelectRow, TableBody, TableCell, toast, useTableKeyHandler } from '@axonivy/ui-components';
+import { BasicCheckbox, Button, Flex, toast, useBrowser, useReadonly } from '@axonivy/ui-components';
 import { IvyIcons } from '@axonivy/ui-icons';
 import { useQueryClient } from '@tanstack/react-query';
-import { flexRender, useTable } from '@tanstack/react-table';
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useEditorContext } from '../../../context/useEditorContext';
 import { useFunction } from '../../../context/useFunction';
 import { useMeta } from '../../../context/useMeta';
 import { genQueryKey } from '../../../query/query-client';
-import Checkbox from '../../widgets/checkbox/Checkbox';
-import { ExpandableCell } from '../../widgets/table/cell/ExpandableCell';
-import { SearchTable } from '../../widgets/table/table/Table';
-import type { BrowserValue, UseBrowserImplReturnValue } from '../useBrowser';
+import type { UseBrowserImplReturnValue } from '../useBrowser';
+import { cmsTreeData, type CmsTypeFilter } from './cms-tree-data';
 
 export const CMS_BROWSER_ID = 'cms' as const;
 
-export type CmsTypeFilter = 'STRING' | 'FILE' | 'NONE';
+export type { CmsTypeFilter };
 
 export type CmsOptions = {
   noApiCall?: boolean;
   typeFilter?: CmsTypeFilter;
 };
 
-export const useCmsBrowser = (
-  onDoubleClick: () => void,
-  location: string,
-  setDisableApply: (value: boolean) => void,
-  options?: CmsOptions
-): UseBrowserImplReturnValue => {
-  const { t } = useTranslation();
-  const [value, setValue] = useState<BrowserValue>({ value: '' });
-
-  return {
-    id: CMS_BROWSER_ID,
-    name: t('browser.cms.title'),
-    content: (
-      <CmsBrowser
-        value={value.value}
-        onChange={setValue}
-        noApiCall={options?.noApiCall}
-        typeFilter={options?.typeFilter}
-        onDoubleClick={onDoubleClick}
-        location={location}
-        setDisableApply={setDisableApply}
-      />
-    ),
-    accept: () => value,
-    icon: IvyIcons.Cms
-  };
-};
-
-interface CmsBrowserProps {
-  value: string;
-  onChange: (value: BrowserValue) => void;
-  onDoubleClick: () => void;
-  setDisableApply: (value: boolean) => void;
-  location: string;
-  noApiCall?: boolean;
-  typeFilter?: CmsTypeFilter;
-}
-
-const { columnHelper, tableOptions } = dataTreeHelper<ContentObject>();
-
-const CmsBrowser = ({ value, onChange, noApiCall, typeFilter, onDoubleClick, location, setDisableApply }: CmsBrowserProps) => {
+export const useCmsBrowser = (location: string, options?: CmsOptions): UseBrowserImplReturnValue => {
   const { t } = useTranslation();
   const { context } = useEditorContext();
-
-  const [requiredProject, setRequiredProject] = useState<boolean>(false);
-  const { data: tree } = useMeta('meta/cms/tree', { context, requiredProjects: requiredProject }, []);
-
-  const [selectedContentObject, setSelectedContentObject] = useState<ContentObject | undefined>();
-  const [showHelper, setShowHelper] = useState<boolean>(false);
+  const readonly = useReadonly();
+  const [requiredProject, setRequiredProject] = useState(false);
+  const contentObjects = useMeta('meta/cms/tree', { context, requiredProjects: requiredProject }, []).data;
+  const tree = useMemo(() => cmsTreeData(contentObjects, options?.typeFilter), [contentObjects, options?.typeFilter]);
+  const browser = useBrowser(tree);
+  const selectedContentObject = browser.table.getSelectedRowModel().flatRows[0]?.original.data as ContentObject | undefined;
 
   const queryClient = useQueryClient();
   const addNewCmsString = useFunction(
     'meta/cms/newCmsString',
-    {
-      context,
-      parentUri: ''
-    },
+    { context, parentUri: '' },
     {
       onSuccess: () => {
         toast.info(t('browser.cms.addSuccess'));
@@ -91,126 +45,61 @@ const CmsBrowser = ({ value, onChange, noApiCall, typeFilter, onDoubleClick, loc
     }
   );
 
-  const columns = useMemo(
-    () =>
-      columnHelper.columns([
-        columnHelper.accessor('name', {
-          cell: cell => {
-            return (
-              <ExpandableCell
-                cell={cell}
-                title={cell.row.original.name}
-                icon={
-                  cell.row.original.type === 'FOLDER'
-                    ? IvyIcons.FolderOpen
-                    : cell.row.original.type === 'FILE'
-                      ? IvyIcons.File
-                      : IvyIcons.ChangeType
-                }
-                additionalInfo={cell.row.original.type}
-              />
-            );
-          }
-        }),
-        columnHelper.accessor('type', {
-          cell: cell => <span title={cell.row.original.type}>{cell.getValue()}</span>
-        }),
-        columnHelper.accessor(row => row.values, {
-          id: 'values',
-          cell: cell => <span title={JSON.stringify(cell.getValue())}>{JSON.stringify(cell.getValue())}</span>
-        })
-      ]),
-    []
-  );
-
-  const table = useTable({
-    ...tableOptions,
-    data: tree,
-    columns: columns,
-    initialState: {
-      expanded: undefined,
-      columnFilters: typeFilter === 'NONE' || typeFilter === undefined ? [] : [{ id: 'type', value: typeFilter }]
-    },
-    state: {
-      columnVisibility: { type: false, values: false }
-    },
-    enableRowSelection: true,
-    enableMultiRowSelection: false,
-    enableSubRowSelection: false
-  });
-  const { handleKeyDown } = useTableKeyHandler({ table, data: tree });
-  useEffect(() => {
-    const subscription = table.atoms.rowSelection.subscribe(() => {
-      const selectedRow = table.getSelectedRowModel().flatRows[0];
-      if (selectedRow === undefined) {
-        setSelectedContentObject({ name: '', children: [], fullPath: '', type: 'STRING', values: {} });
-
-        setShowHelper(false);
-        onChange({ value: '' });
-        return;
-      }
-
-      setSelectedContentObject(selectedRow.original);
-
-      setShowHelper(true);
-      onChange({ value: addIvyPathToValue(selectedRow.original.fullPath, selectedRow.original.type, location, noApiCall) });
-    });
-    return () => subscription.unsubscribe();
-  }, [onChange, noApiCall, table, location]);
-
-  const folderSelected = table.getSelectedRowModel().flatRows[0]?.original.type === 'FOLDER';
-
-  return (
-    <>
-      <Flex direction='row' justifyContent='space-between' alignItems='center'>
-        <Checkbox label={t('browser.cms.requiredProjects')} value={requiredProject} onChange={() => setRequiredProject(!requiredProject)} />
-        {context.app === 'designer' && (
+  return {
+    id: CMS_BROWSER_ID,
+    name: t('browser.cms.title'),
+    icon: IvyIcons.Cms,
+    browser,
+    header: (
+      <Flex direction='row' justifyContent='space-between'>
+        <BasicCheckbox
+          label={t('browser.cms.requiredProjects')}
+          checked={requiredProject}
+          onCheckedChange={() => setRequiredProject(value => !value)}
+        />
+        {!readonly && (
           <Button
             icon={IvyIcons.Plus}
-            onClick={() => addNewCmsString.mutate({ context, parentUri: table.getSelectedRowModel().flatRows[0]?.original.fullPath ?? '' })}
+            onClick={() => addNewCmsString.mutate({ context, parentUri: selectedContentObject?.fullPath ?? '' })}
             aria-label={t('browser.cms.add')}
             title={t('browser.cms.add')}
-            disabled={table.getSelectedRowModel().flatRows.length === 0 || requiredProject || !folderSelected}
+            disabled={!selectedContentObject || selectedContentObject.type !== 'FOLDER' || requiredProject}
           />
         )}
       </Flex>
-
-      <SearchTable table={table} onKeyDown={e => handleKeyDown(e, onDoubleClick)} onSearchChange={() => table.setExpanded(true)}>
-        <TableBody>
-          {table.getRowModel().rows.map(row => (
-            <SelectRow
-              key={row.id}
-              row={row}
-              onDoubleClick={folderSelected ? undefined : onDoubleClick}
-              onClick={() => (row.original.type === 'FOLDER' ? setDisableApply(true) : setDisableApply(false))}
-            >
-              {row.getVisibleCells().map(cell => (
-                <TableCell key={cell.id}>{flexRender(cell.column.columnDef.cell, cell.getContext())}</TableCell>
-              ))}
-            </SelectRow>
-          ))}
-        </TableBody>
-      </SearchTable>
-      {showHelper &&
-        (value.length !== 0 && selectedContentObject ? (
-          <pre className='browser-helptext'>
-            <b>{value}</b>
-            <code>
-              {Object.entries(selectedContentObject.values).map(([key, value]) => (
-                <div key={key}>
-                  <b>{`${key}: `}</b>
-                  {value}
-                </div>
-              ))}
-            </code>
-          </pre>
-        ) : (
-          <pre className='browser-helptext'>
-            <Message message={t('browser.emptyInfo')} variant='info' />
-          </pre>
-        ))}
-    </>
-  );
+    ),
+    infoProvider: row => {
+      const contentObject = row?.original.data as ContentObject | undefined;
+      if (!contentObject) {
+        return undefined;
+      }
+      const value = addIvyPathToValue(contentObject.fullPath, contentObject.type, location, options?.noApiCall);
+      return (
+        <>
+          {value.length > 0 ? <b>{value}</b> : <span>{t('browser.emptyInfo')}</span>}
+          <code>
+            {Object.entries(contentObject.values).map(([key, text]) => (
+              <div key={key}>
+                <b>{`${key}: `}</b>
+                {text}
+              </div>
+            ))}
+          </code>
+        </>
+      );
+    },
+    canApply: row => {
+      const contentObject = row?.original.data as ContentObject | undefined;
+      return contentObject !== undefined && contentObject.type !== 'FOLDER';
+    },
+    applyModifier: row => {
+      const contentObject = row?.original.data as ContentObject | undefined;
+      return {
+        value: contentObject ? addIvyPathToValue(contentObject.fullPath, contentObject.type, location, options?.noApiCall) : '',
+        data: contentObject
+      };
+    }
+  };
 };
 
 const addIvyPathToValue = (value: string, type: ContentObjectType, location: string, noApiCall?: boolean) => {

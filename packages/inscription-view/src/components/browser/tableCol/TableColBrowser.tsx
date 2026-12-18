@@ -1,119 +1,46 @@
 import type { DatabaseColumn } from '@axonivy/process-editor-inscription-protocol';
-import { dataTableHelper, TableBody, TableCell, TableRow, useTableKeyHandler } from '@axonivy/ui-components';
+import { useBrowser, type Browser, type BrowserNode } from '@axonivy/ui-components';
 import { IvyIcons } from '@axonivy/ui-icons';
-import { useTable } from '@tanstack/react-table';
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useEditorContext } from '../../../context/useEditorContext';
 import { useMeta } from '../../../context/useMeta';
 import { useQueryData } from '../../parts/query/useQueryData';
-import { SearchTable } from '../../widgets/table/table/Table';
-import BrowserTableRow from '../BrowserTableRow';
-import type { BrowserValue, UseBrowserImplReturnValue } from '../useBrowser';
 
 export const TABLE_COL_BROWSER_ID = 'tablecol' as const;
 
-export const useTableColBrowser = (onDoubleClick: () => void): UseBrowserImplReturnValue => {
-  const { t } = useTranslation();
-  const [value, setValue] = useState<BrowserValue>({ value: '' });
-  return {
-    id: TABLE_COL_BROWSER_ID,
-    name: t('browser.tableCol.title'),
-    content: <TableColumnBrowser value={value.value} onChange={setValue} onDoubleClick={onDoubleClick} />,
-    accept: () => value,
-    icon: IvyIcons.Rule
-  };
-};
-
-type TableColumnBrowserProps = {
-  value: string;
-  onChange: (value: BrowserValue) => void;
-  onDoubleClick: () => void;
-};
-
-const { columnHelper, tableOptions } = dataTableHelper<DatabaseColumn>();
-
-const TableColumnBrowser = ({ value, onChange, onDoubleClick }: TableColumnBrowserProps) => {
+export const useTableColBrowser = (): Browser & { id: typeof TABLE_COL_BROWSER_ID } => {
   const { t } = useTranslation();
   const { elementContext: context } = useEditorContext();
   const { config } = useQueryData();
+  const database = config?.query?.dbName;
+  const sql = config?.query?.sql;
+  const columnMetas = useMeta(
+    'meta/database/columns',
+    { context, database: database ?? '', table: sql?.table ?? '' },
+    [],
+    { disable: database === undefined || sql === undefined }
+  ).data;
+  const select = sql?.select;
+  const columns = useMemo(() => {
+    const selected = select ?? [];
+    const filtered = selected.length > 1 || selected[0] !== '*' ? columnMetas.filter(column => selected.includes(column.name)) : columnMetas;
+    return filtered.map<BrowserNode<DatabaseColumn>>(column => ({
+      value: column.name,
+      info: column.type,
+      data: column,
+      children: []
+    }));
+  }, [columnMetas, select]);
+  const browser = useBrowser(columns);
 
-  const columnMetas = useMeta('meta/database/columns', { context, database: config.query.dbName, table: config.query.sql.table }, []).data;
-
-  const [data, setData] = useState<DatabaseColumn[]>([]);
-
-  const [showHelper, setShowHelper] = useState(false);
-
-  useEffect(() => {
-    const select = config.query.sql.select ?? [];
-    let columns = columnMetas;
-    if (select.length > 1 || select[0] !== '*') {
-      columns = columnMetas.filter(c => select.includes(c.name));
-    }
-    // eslint-disable-next-line @eslint-react/set-state-in-effect
-    setData(columns);
-  }, [columnMetas, config.query.sql.select]);
-
-  const columns = useMemo(
-    () =>
-      columnHelper.columns([
-        columnHelper.accessor('name', {
-          cell: cell => {
-            return (
-              <>
-                <span>{cell.getValue()}</span>
-                <span className='row-expand-label-info'>: {cell.row.original.type}</span>
-              </>
-            );
-          }
-        })
-      ]),
-    []
-  );
-
-  const table = useTable({
-    ...tableOptions,
-    data: data,
-    columns: columns,
-    enableRowSelection: true,
-    enableMultiRowSelection: false,
-    enableSubRowSelection: false
-  });
-  const { handleKeyDown } = useTableKeyHandler({ table, data });
-  useEffect(() => {
-    const subscription = table.atoms.rowSelection.subscribe(() => {
-      const selectedRow = table.getSelectedRowModel().flatRows[0];
-      if (selectedRow === undefined) {
-        onChange({ value: '' });
-        setShowHelper(false);
-        return;
-      }
-
-      setShowHelper(true);
-      onChange({ value: selectedRow.original.name, data: selectedRow.original });
-    });
-    return () => subscription.unsubscribe();
-  }, [onChange, table]);
-
-  return (
-    <>
-      <SearchTable table={table} onKeyDown={e => handleKeyDown(e, onDoubleClick)}>
-        <TableBody>
-          {table.getRowModel().rows.length > 0 ? (
-            table.getRowModel().rows.map(row => <BrowserTableRow key={row.id} row={row} onDoubleClick={onDoubleClick} />)
-          ) : (
-            <TableRow>
-              <TableCell>{t('browser.empty')}</TableCell>
-            </TableRow>
-          )}
-        </TableBody>
-      </SearchTable>
-      {showHelper && (
-        <pre className='browser-helptext'>
-          <b>{value}</b>
-          <>{table.getSelectedRowModel().rows[0]?.original.type}</>
-        </pre>
-      )}
-    </>
-  );
+  return {
+    id: TABLE_COL_BROWSER_ID,
+    name: t('browser.tableCol.title'),
+    icon: IvyIcons.Rule,
+    browser,
+    emptyMessage: t('browser.empty'),
+    infoProvider: row => (row ? <><b>{row.original.value}</b> {row.original.info}</> : undefined),
+    applyModifier: row => ({ value: row?.original.value ?? '', data: row?.original.data })
+  };
 };
