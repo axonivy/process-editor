@@ -3,7 +3,7 @@ name: Process-Editor-Standalone
 on:
   push:
     branches:
-      - master
+      - main
       - release/*
       - standalone.action
   workflow_dispatch:

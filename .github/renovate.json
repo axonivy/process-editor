@@ -6,12 +6,5 @@
     "security:minimumReleaseAgeNpm"
   ],
   "timezone": "Europe/Zurich",
-  "rebaseWhen": "conflicted",
-  "packageRules": [
-    {
-      "matchDepNames": ["monaco-languageclient"],
-      "matchBaseBranches": ["master"],
-      "enabled": true
-    }
-  ]
+  "rebaseWhen": "conflicted"
 }
