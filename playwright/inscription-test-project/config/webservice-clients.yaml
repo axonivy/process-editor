@@ -1,11 +1,10 @@
 # yaml-language-server: $schema=https://json-schema.axonivy.com/15.1-dev/config/webservice-clients.json
 WebServiceClients:
   Personal-Service:
-    Name: Personal-Service
+    Name: Personal Service
     LegacyId: 1610883FA3A6C2CB
   GeoIpService:
     Name: GeoIpService
-    WsdlUrl: http://www.webservicex.net/geoipservice.asmx?WSDL
     ServiceClass: net.webservicex.client.GeoIPService
     Endpoints:
       GeoIPServiceSoap:
