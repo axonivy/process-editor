@@ -27,10 +27,7 @@
       "type" : "ProgramStart",
       "name" : "Program Start",
       "config" : {
-        "javaClass" : "ch.ivyteam.ivy.process.eventstart.beans.TimerBean",
-        "userConfig" : {
-          "time" : "\"15 10 * * MON\""
-        },
+        "javaClass" : "ch.ivyteam.ivy.process.eventstart.beans.FileStartEventBean",
         "link" : "eventLink.ivp"
       },
       "visual" : {
