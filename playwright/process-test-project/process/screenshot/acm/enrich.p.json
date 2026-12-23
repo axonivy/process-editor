@@ -1,0 +1,111 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/process.json",
+  "id" : "1A2A368B6CB3A28D",
+  "config" : {
+    "data" : "screenshot.acm.enrichData"
+  },
+  "elements" : [ {
+      "id" : "f0",
+      "type" : "RequestStart",
+      "name" : "Start request",
+      "config" : {
+        "signature" : "start"
+      },
+      "visual" : {
+        "at" : { "x" : 584, "y" : 376 }
+      },
+      "connect" : [
+        { "id" : "f2", "to" : "f3" }
+      ]
+    }, {
+      "id" : "f1",
+      "type" : "TaskEnd",
+      "name" : "End request",
+      "visual" : {
+        "at" : { "x" : 1008, "y" : 376 }
+      }
+    }, {
+      "id" : "f3",
+      "type" : "TriggerCall",
+      "name" : [
+        "Trigger:",
+        "Enrich Request"
+      ],
+      "config" : {
+        "processCall" : "screenshot/acm/enrich:start2()"
+      },
+      "visual" : {
+        "at" : { "x" : 784, "y" : 376 }
+      },
+      "connect" : [
+        { "id" : "f4", "to" : "f1", "color" : "default" }
+      ]
+    }, {
+      "id" : "f5",
+      "type" : "RequestStart",
+      "name" : "start enrichRequest",
+      "config" : {
+        "signature" : "start2",
+        "triggerable" : true
+      },
+      "visual" : {
+        "at" : { "x" : 584, "y" : 624 }
+      },
+      "connect" : [
+        { "id" : "f9", "to" : "f6" }
+      ]
+    }, {
+      "id" : "f6",
+      "type" : "UserTask",
+      "name" : "Enrich the request",
+      "config" : {
+        "dialog" : "process.test.project.screenshot.hd:start()"
+      },
+      "visual" : {
+        "at" : { "x" : 728, "y" : 624 }
+      },
+      "connect" : [
+        { "id" : "f10", "to" : "f7" }
+      ]
+    }, {
+      "id" : "f7",
+      "type" : "UserTask",
+      "name" : "Verify the request",
+      "config" : {
+        "dialog" : "process.test.project.screenshot.hd:start()"
+      },
+      "visual" : {
+        "at" : { "x" : 896, "y" : 624 }
+      },
+      "connect" : [
+        { "id" : "f11", "to" : "f8" }
+      ]
+    }, {
+      "id" : "f8",
+      "type" : "TaskEnd",
+      "name" : "end enrichRequest",
+      "visual" : {
+        "at" : { "x" : 1008, "y" : 624 }
+      }
+    }, {
+      "id" : "f12",
+      "type" : "ProcessAnnotation",
+      "name" : "Trigger the enrichment process",
+      "visual" : {
+        "at" : { "x" : 784, "y" : 280 }
+      },
+      "connect" : [
+        { "id" : "f15", "to" : "f3" }
+      ]
+    }, {
+      "id" : "f13",
+      "type" : "ProcessAnnotation",
+      "name" : "Started by the trigger",
+      "visual" : {
+        "at" : { "x" : 584, "y" : 536 }
+      },
+      "connect" : [
+        { "id" : "f14", "to" : "f5" }
+      ]
+    } ]
+}
