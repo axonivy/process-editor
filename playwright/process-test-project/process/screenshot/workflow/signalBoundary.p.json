@@ -1,0 +1,137 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/process.json",
+  "id" : "1A2A35032553ECCC",
+  "config" : {
+    "data" : "screenshot.workflow.signalBoundaryData"
+  },
+  "elements" : [ {
+      "id" : "f0",
+      "type" : "RequestStart",
+      "name" : "Process Start",
+      "config" : {
+        "signature" : "start"
+      },
+      "visual" : {
+        "at" : { "x" : 464, "y" : 360 }
+      },
+      "connect" : [
+        { "id" : "f2", "to" : "f3" }
+      ]
+    }, {
+      "id" : "f1",
+      "type" : "TaskEnd",
+      "name" : "Process End",
+      "visual" : {
+        "at" : { "x" : 720, "y" : 360 }
+      }
+    }, {
+      "id" : "f3",
+      "type" : "UserTask",
+      "name" : "User Task",
+      "visual" : {
+        "at" : { "x" : 592, "y" : 360 }
+      },
+      "connect" : [
+        { "id" : "f4", "to" : "f1", "color" : "default" }
+      ]
+    }, {
+      "id" : "f5",
+      "type" : "SignalStartEvent",
+      "visual" : {
+        "at" : { "x" : 632, "y" : 392 }
+      },
+      "connect" : [
+        { "id" : "f7", "to" : "f6", "via" : [ { "x" : 632, "y" : 624 } ] }
+      ]
+    }, {
+      "id" : "f6",
+      "type" : "TaskEnd",
+      "visual" : {
+        "at" : { "x" : 720, "y" : 624 }
+      }
+    }, {
+      "id" : "f8",
+      "type" : "ProcessAnnotation",
+      "name" : [
+        "Task 2",
+        "DESTROYED"
+      ],
+      "visual" : {
+        "at" : { "x" : 744, "y" : 440 },
+        "size" : { "width" : 86, "height" : 46 }
+      },
+      "connect" : [
+        { "id" : "f17", "to" : "f5" }
+      ]
+    }, {
+      "id" : "f9",
+      "type" : "ProcessAnnotation",
+      "name" : [
+        "Task 3",
+        "CREATED"
+      ],
+      "visual" : {
+        "at" : { "x" : 688, "y" : 504 },
+        "size" : { "width" : 78, "height" : 48 }
+      },
+      "connect" : [
+        { "id" : "f18", "to" : "f5" }
+      ]
+    }, {
+      "id" : "f10",
+      "type" : "ProcessAnnotation",
+      "name" : [
+        "Task 3",
+        "DONE"
+      ],
+      "visual" : {
+        "at" : { "x" : 735, "y" : 568 },
+        "size" : { "width" : 55, "height" : 48 }
+      },
+      "connect" : [
+        { "id" : "f19", "to" : "f6" }
+      ]
+    }, {
+      "id" : "f11",
+      "type" : "ProcessAnnotation",
+      "name" : [
+        "Task 1",
+        "CREATED"
+      ],
+      "visual" : {
+        "at" : { "x" : 464, "y" : 271 },
+        "size" : { "width" : 86, "height" : 62 }
+      },
+      "connect" : [
+        { "id" : "f16", "to" : "f0" }
+      ]
+    }, {
+      "id" : "f12",
+      "type" : "ProcessAnnotation",
+      "name" : [
+        "Task 1",
+        "DONE"
+      ],
+      "visual" : {
+        "at" : { "x" : 576, "y" : 272 },
+        "size" : { "width" : 62, "height" : 62 }
+      },
+      "connect" : [
+        { "id" : "f15", "to" : "f3" }
+      ]
+    }, {
+      "id" : "f13",
+      "type" : "ProcessAnnotation",
+      "name" : [
+        "Task 2",
+        "SUSPENDED",
+        "+ listening for Signal"
+      ],
+      "visual" : {
+        "at" : { "x" : 720, "y" : 272 }
+      },
+      "connect" : [
+        { "id" : "f14", "to" : "f3" }
+      ]
+    } ]
+}

@@ -1,0 +1,85 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/process.json",
+  "id" : "1A2A34A3DC7B122E",
+  "config" : {
+    "data" : "screenshot.workflow.taskSessionTimeoutData"
+  },
+  "elements" : [ {
+      "id" : "f0",
+      "type" : "RequestStart",
+      "name" : "Process Start",
+      "config" : {
+        "signature" : "start"
+      },
+      "visual" : {
+        "at" : { "x" : 224, "y" : 216 }
+      },
+      "connect" : [
+        { "id" : "f2", "to" : "f3", "var" : "in1" }
+      ]
+    }, {
+      "id" : "f1",
+      "type" : "TaskEnd",
+      "name" : "Process End",
+      "visual" : {
+        "at" : { "x" : 688, "y" : 216 }
+      }
+    }, {
+      "id" : "f3",
+      "type" : "TaskSwitchGateway",
+      "config" : {
+        "tasks" : [ {
+            "id" : "TaskA"
+          } ]
+      },
+      "visual" : {
+        "at" : { "x" : 336, "y" : 216 }
+      },
+      "connect" : [
+        { "id" : "f4", "to" : "f5", "color" : "default", "condition" : "ivp==\"TaskA.ivp\"" }
+      ]
+    }, {
+      "id" : "f5",
+      "type" : "DialogCall",
+      "name" : [
+        "User Dialog:",
+        "Reaches session timeout"
+      ],
+      "config" : {
+        "dialog" : "process.test.project.screenshot.hd:start()"
+      },
+      "visual" : {
+        "at" : { "x" : 532, "y" : 215 },
+        "size" : { "width" : 184, "height" : 62 }
+      },
+      "connect" : [
+        { "id" : "f6", "to" : "f1", "color" : "default" }
+      ]
+    }, {
+      "id" : "f7",
+      "type" : "ProcessAnnotation",
+      "name" : [
+        "Task",
+        "SUSPENDED"
+      ],
+      "visual" : {
+        "at" : { "x" : 336, "y" : 112 }
+      },
+      "connect" : [
+        { "id" : "f9", "to" : "f3" }
+      ]
+    }, {
+      "id" : "f8",
+      "type" : "ProcessAnnotation",
+      "name" : [
+        "Task",
+        "RESUMED"
+      ],
+      "visual" : {
+        "at" : { "x" : 552, "y" : 112 }
+      },
+      "connect" : [
+        { "id" : "f10", "to" : "f5" }
+      ]
+    } ]
+}
