@@ -10,6 +10,8 @@ import {
   Dimension,
   FitToScreenAction,
   FitToScreenCommand,
+  GChildElement,
+  GEdge,
   GModelElement,
   GModelRoot,
   Point,
@@ -65,6 +67,34 @@ function isSelectedBoundsRelevantElement(element?: GModelElement): element is Bo
   return isSelected(element) && isBoundsAware(element) && !(element instanceof MulitlineEditLabel);
 }
 
+function isLabelBoundsRelevantElement(element?: GModelElement): element is MulitlineEditLabel {
+  return element instanceof MulitlineEditLabel && element.text.length > 0;
+}
+
+function isContainedInSelection(element: GModelElement, selectedElementIds: Set<string>): boolean {
+  let current = element;
+  while (current instanceof GChildElement) {
+    if (selectedElementIds.has(current.id)) {
+      return true;
+    }
+    current = current.parent;
+  }
+  return selectedElementIds.has(current.id);
+}
+
+function isSelectedOrHasSelectedAncestor(element: GModelElement): boolean {
+  let current = element;
+  while (true) {
+    if (isSelected(current)) {
+      return true;
+    }
+    if (!(current instanceof GChildElement)) {
+      return false;
+    }
+    current = current.parent;
+  }
+}
+
 @injectable()
 export class IvyFitToScreenCommand extends FitToScreenCommand {
   static override readonly KIND = FitToScreenAction.KIND;
@@ -104,6 +134,12 @@ export class IvyFitToScreenCommand extends FitToScreenCommand {
     return toolBar ? toolBar.getBoundingClientRect().height : 0;
   }
 
+  private labelBoundsInViewport(label: MulitlineEditLabel, model: GModelRoot & Viewport): Bounds {
+    const bounds = Bounds.translate(label.labelBounds, label.position);
+    // Routed labels already use the edge container's coordinates, not the route bounds' origin.
+    return this.boundsInViewport(label.parent instanceof GEdge ? label.parent : label, bounds, model);
+  }
+
   protected override initialize(model: GModelRoot): void {
     if (isViewport(model)) {
       this.oldViewport = {
@@ -113,15 +149,26 @@ export class IvyFitToScreenCommand extends FitToScreenCommand {
       const allBounds: Bounds[] = [];
 
       // first priority: elements given by the action
-      getElements(model.index, this.getElementIds(), isBoundsRelevantElement).forEach(element =>
+      const selectedElementIds = new Set(this.getElementIds());
+      getElements(model.index, [...selectedElementIds], isBoundsRelevantElement).forEach(element =>
         allBounds.push(this.boundsInViewport(element, element.bounds, model))
       );
+      forEachElement(model.index, isLabelBoundsRelevantElement, label => {
+        if (isContainedInSelection(label, selectedElementIds)) {
+          allBounds.push(this.labelBoundsInViewport(label, model));
+        }
+      });
 
       // second priority: selected elements from the index
       if (allBounds.length === 0) {
         forEachElement(model.index, isSelectedBoundsRelevantElement, element =>
           allBounds.push(this.boundsInViewport(element, element.bounds, model))
         );
+        forEachElement(model.index, isLabelBoundsRelevantElement, label => {
+          if (isSelectedOrHasSelectedAncestor(label)) {
+            allBounds.push(this.labelBoundsInViewport(label, model));
+          }
+        });
       }
 
       // third priority: all respective elements
@@ -129,10 +176,11 @@ export class IvyFitToScreenCommand extends FitToScreenCommand {
         forEachElement(model.index, isBoundsRelevantElement, element =>
           allBounds.push(this.boundsInViewport(element, element.bounds, model))
         );
+        forEachElement(model.index, isLabelBoundsRelevantElement, label => allBounds.push(this.labelBoundsInViewport(label, model)));
       }
 
       // calculate encompassing bounds
-      const bounds = allBounds.reduce((b0, b1) => Bounds.combine(b0, b1), Bounds.EMPTY);
+      const bounds = allBounds.filter(Bounds.isValid).reduce((b0, b1) => Bounds.combine(b0, b1), Bounds.EMPTY);
       if (Dimension.isValid(bounds)) {
         const newViewport = this.getNewViewport(bounds, model);
         if (newViewport) {
