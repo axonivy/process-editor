@@ -120,6 +120,21 @@ test('workflow-casemap', async ({ page }) => {
   await screenshotGraph(editor, 'workflow-casemap.png');
 });
 
+test('acm-trigger', async ({ page }) => {
+  const editor = await ProcessEditor.openProcess(page, { file: 'process/screenshot/acm/enrich.p.json' });
+  await screenshotGraph(editor, 'acm-trigger.png');
+});
+
+test('acm-signal', async ({ page }) => {
+  const editor = await ProcessEditor.openProcess(page, { file: 'process/screenshot/acm/signal.p.json' });
+  await screenshotGraph(editor, 'acm-signal.png');
+});
+
+test('acm-userTaskSignal', async ({ page }) => {
+  const editor = await ProcessEditor.openProcess(page, { file: 'process/screenshot/acm/userTaskBoundary.p.json' });
+  await screenshotGraph(editor, 'acm-userTaskSignal.png');
+});
+
 async function screenshot(page: Page, name: string, size?: { width?: number; height?: number }) {
   await page.setViewportSize({ width: size?.width ?? 700, height: size?.height ?? 550 });
   const dir = process.env.SCREENSHOT_DIR ?? './target';
