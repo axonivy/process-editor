@@ -1,0 +1,70 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/process.json",
+  "id" : "1A2A35686BCA5626",
+  "config" : {
+    "data" : "screenshot.workflow.casemapData"
+  },
+  "elements" : [ {
+      "id" : "f0",
+      "type" : "RequestStart",
+      "name" : "Process Start",
+      "config" : {
+        "signature" : "start"
+      },
+      "visual" : {
+        "at" : { "x" : 352, "y" : 248 }
+      },
+      "connect" : [
+        { "id" : "f2", "to" : "f3" }
+      ]
+    }, {
+      "id" : "f1",
+      "type" : "TaskEnd",
+      "name" : "Process End",
+      "visual" : {
+        "at" : { "x" : 672, "y" : 248 }
+      }
+    }, {
+      "id" : "f3",
+      "type" : "DialogCall",
+      "name" : [
+        "Case Map",
+        "with session timeout"
+      ],
+      "visual" : {
+        "at" : { "x" : 508, "y" : 247 },
+        "size" : { "width" : 168, "height" : 62 }
+      },
+      "connect" : [
+        { "id" : "f4", "to" : "f1", "color" : "default" }
+      ]
+    }, {
+      "id" : "f5",
+      "type" : "ProcessAnnotation",
+      "name" : [
+        "Task",
+        "CREATED"
+      ],
+      "visual" : {
+        "at" : { "x" : 352, "y" : 144 },
+        "size" : { "width" : 86, "height" : 62 }
+      },
+      "connect" : [
+        { "id" : "f7", "to" : "f0" }
+      ]
+    }, {
+      "id" : "f6",
+      "type" : "ProcessAnnotation",
+      "name" : [
+        "Task",
+        "ZOMBIE"
+      ],
+      "visual" : {
+        "at" : { "x" : 512, "y" : 144 },
+        "size" : { "width" : 70, "height" : 62 }
+      },
+      "connect" : [
+        { "id" : "f8", "to" : "f3" }
+      ]
+    } ]
+}

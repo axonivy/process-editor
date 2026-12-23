@@ -1,6 +1,7 @@
 import type { Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import { ProcessEditor, resetEngine, runProcess } from '../../page-objects/editor/process-editor';
+import { cmdCtrl } from '../../page-objects/editor/test-helper';
 
 test.beforeEach(async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });
@@ -78,9 +79,62 @@ test('connector-user', async ({ page }) => {
   await screenshot(page, 'connector-user.png', { height: 400 });
 });
 
+test('workflow-simple', async ({ page }) => {
+  const editor = await ProcessEditor.openProcess(page, { file: 'process/screenshot/workflow/simple.p.json' });
+  await screenshotGraph(editor, 'workflow-simple.png');
+});
+
+test('workflow-timeout', async ({ page }) => {
+  const editor = await ProcessEditor.openProcess(page, { file: 'process/screenshot/workflow/timeout.p.json' });
+  await editor.multiSelect([editor.element('start:requestStart'), editor.element('dialogCall')], cmdCtrl());
+  await screenshotGraph(editor, 'workflow-timeout.png', true);
+});
+
+test('workflow-taskSwitch', async ({ page }) => {
+  const editor = await ProcessEditor.openProcess(page, { file: 'process/screenshot/workflow/withTaskSwitch.p.json' });
+  await screenshotGraph(editor, 'workflow-taskSwitch.png');
+});
+
+test('workflow-taskSwitchDetail', async ({ page }) => {
+  const editor = await ProcessEditor.openProcess(page, { file: 'process/screenshot/workflow/withTaskSwitchDetail.p.json' });
+  await screenshotGraph(editor, 'workflow-taskSwitchDetail.png');
+});
+
+test('workflow-taskSessionTimeout', async ({ page }) => {
+  const editor = await ProcessEditor.openProcess(page, { file: 'process/screenshot/workflow/taskSessionTimeout.p.json' });
+  await screenshotGraph(editor, 'workflow-taskSessionTimeout.png');
+});
+
+test('workflow-userTask', async ({ page }) => {
+  const editor = await ProcessEditor.openProcess(page, { file: 'process/screenshot/workflow/userTask.p.json' });
+  await screenshotGraph(editor, 'workflow-userTask.png');
+});
+
+test('workflow-signalBoundary', async ({ page }) => {
+  const editor = await ProcessEditor.openProcess(page, { file: 'process/screenshot/workflow/signalBoundary.p.json' });
+  await screenshotGraph(editor, 'workflow-signalBoundary.png');
+});
+
+test('workflow-casemap', async ({ page }) => {
+  const editor = await ProcessEditor.openProcess(page, { file: 'process/screenshot/workflow/casemap.p.json' });
+  await screenshotGraph(editor, 'workflow-casemap.png');
+});
+
 async function screenshot(page: Page, name: string, size?: { width?: number; height?: number }) {
   await page.setViewportSize({ width: size?.width ?? 700, height: size?.height ?? 550 });
   const dir = process.env.SCREENSHOT_DIR ?? './target';
   const buffer = await page.screenshot({ path: `${dir}/screenshots/${name}`, animations: 'disabled' });
+  expect(buffer.byteLength).toBeGreaterThan(3000);
+}
+
+async function screenshotGraph(editor: ProcessEditor, name: string, resetSelection?: boolean) {
+  const viewport = editor.viewport();
+  await viewport.triggerFitToScreen();
+  await viewport.waitForGraphTransformStable();
+  if (resetSelection) {
+    await editor.resetSelection();
+  }
+  const dir = process.env.SCREENSHOT_DIR ?? './target';
+  const buffer = await editor.graph.screenshot({ path: `${dir}/screenshots/${name}`, animations: 'disabled' });
   expect(buffer.byteLength).toBeGreaterThan(3000);
 }
