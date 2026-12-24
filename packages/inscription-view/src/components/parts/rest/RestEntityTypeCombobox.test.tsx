@@ -1,7 +1,7 @@
 import type { RestPayload } from '@axonivy/process-editor-inscription-protocol';
 import type { DeepPartial } from 'test-utils';
-import { ComboboxUtil, customRender, renderHook } from 'test-utils';
-import { describe, expect, test } from 'vitest';
+import { ComboboxUtil, customRender, renderHook, screen, userEvent } from 'test-utils';
+import { describe, expect, test, vi } from 'vitest';
 import { OpenApiContextProvider } from '../../../context/useOpenApi';
 import { RestEntityTypeCombobox, useShowRestEntityTypeCombo } from './RestEntityTypeCombobox';
 
@@ -28,6 +28,17 @@ describe('RestEntityTypeCombobox', () => {
     renderCombo('test', ['test', 'other']);
     await ComboboxUtil.assertValue('test');
     await ComboboxUtil.assertOptionsCount(2);
+  });
+
+  test('choose type with browser', async () => {
+    const onChange = vi.fn();
+    customRender(<RestEntityTypeCombobox value='test' onChange={onChange} items={['test']} />, {
+      wrapperProps: { meta: { dataClasses: [{ name: 'Person', fullQualifiedName: 'my.Person', packageName: 'my', path: '' }] } }
+    });
+    await userEvent.click(screen.getByRole('button', { name: 'Browser' }));
+    await userEvent.click(await screen.findByText('Person'));
+    await userEvent.click(screen.getByRole('button', { name: 'Apply' }));
+    expect(onChange).toHaveBeenCalledExactlyOnceWith('my.Person');
   });
 });
 
