@@ -107,21 +107,18 @@ const Combobox = <T extends ComboboxItem>({
                 macro={true}
                 onMountFuncs={[setEditor]}
               />
-              {/* eslint-disable-next-line @typescript-eslint/no-non-null-assertion */}
-              {browserTypes || (macro && browserTypes!) ? (
-                <Browser
-                  {...browser}
-                  types={browserTypes ? browserTypes : ['attr']}
-                  accept={macro ? modifyEditor : (change: BrowserValue) => onChange(change.value)}
-                  location={path}
-                />
-              ) : null}
+              {browserTypes && <Browser {...browser} types={browserTypes} accept={modifyEditor} location={path} />}
             </>
           ) : (
             <InputBadge badgeProps={badgePropsExpression} value={value} tabIndex={0} style={{ overflow: 'hidden' }} {...inputProps} />
           )
         ) : (
-          <Input {...getInputProps()} {...inputProps} {...props} />
+          <>
+            <Input {...getInputProps()} {...inputProps} {...props} />
+            {browserTypes && !readonly && (
+              <Browser {...browser} types={browserTypes} accept={(change: BrowserValue) => onChange(change.value)} location={path} />
+            )}
+          </>
         )}
         {/* eslint-disable-next-line i18next/no-literal-string */}
         <Button {...getToggleButtonProps()} icon={IvyIcons.Chevron} aria-label='toggle menu' disabled={readonly} />

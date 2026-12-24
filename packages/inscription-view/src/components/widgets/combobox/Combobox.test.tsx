@@ -24,6 +24,8 @@ describe('Combobox', () => {
         comboboxItem={options.comboboxItem}
         value={value}
         onChange={options.onChange ? options.onChange : () => {}}
+        macro={options.macro}
+        browserTypes={options.browserTypes}
       />
     );
   }
@@ -118,12 +120,25 @@ describe('Combobox', () => {
     assertMenuContent(['bla']);
   });
 
+  test('combobox without browser types has no browser', async () => {
+    renderCombobox('test');
+    expect(screen.queryByRole('button', { name: 'Browser' })).not.toBeInTheDocument();
+  });
+
+  test('combobox with browser types opens browser', async () => {
+    renderCombobox('test', { browserTypes: ['type'] });
+    expect(screen.getByRole('combobox')).toHaveValue('test');
+    await userEvent.click(screen.getByRole('button', { name: 'Browser' }));
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+  });
+
   test('combobox support readonly mode', async () => {
-    customRender(<Combobox items={[{ value: 'test' }]} value={'test'} onChange={() => {}} />, {
+    customRender(<Combobox items={[{ value: 'test' }]} value={'test'} onChange={() => {}} browserTypes={['type']} />, {
       wrapperProps: { editor: { readonly: true } }
     });
 
     expect(screen.getByRole('combobox')).toBeDisabled();
     expect(screen.getByRole('button', { name: 'toggle menu' })).toBeDisabled();
+    expect(screen.queryByRole('button', { name: 'Browser' })).not.toBeInTheDocument();
   });
 });
