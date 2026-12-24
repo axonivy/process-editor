@@ -178,6 +178,8 @@ const ContextHelper = (
             return Promise.resolve(props.meta?.contentObject ?? []);
           case 'meta/scripting/ivyTypes':
             return Promise.resolve(props.meta?.ivyTypes ?? []);
+          case 'meta/scripting/allTypes':
+            return Promise.resolve([]);
           case 'meta/scripting/dataClasses':
             return Promise.resolve(props.meta?.dataClasses ?? []);
           case 'meta/workflow/tags':
