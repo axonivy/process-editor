@@ -1,5 +1,5 @@
 import type { WfCustomField, WorkflowType } from '@axonivy/process-editor-inscription-protocol';
-import { ComboboxUtil, customRender, screen, TableUtil, userEvent } from 'test-utils';
+import { ComboboxUtil, customRender, screen, TableUtil, userEvent, waitFor } from 'test-utils';
 import { describe, expect, test, vi } from 'vitest';
 import CustomFieldTable from './CustomFieldTable';
 
@@ -94,7 +94,7 @@ describe('CustomFieldTable', () => {
 
     const type = screen.getAllByRole('combobox')[1]!;
     await userEvent.click(type);
-    await screen.findByRole('option', { name: 'Text' });
+    await waitFor(() => expect(screen.getByRole('option', { selected: true })).toHaveFocus());
     await userEvent.keyboard('[ArrowDown][Enter]');
 
     expect(view.data()).toEqual([

@@ -69,7 +69,7 @@ describe('ConfigurationPart', () => {
     expect(screen.getByText('Choose a language')).toBeInTheDocument();
     expect(select).toHaveTextContent('English');
     await userEvent.click(select);
-    expect(screen.getByRole('option', { name: /German.*German language/ })).toBeInTheDocument();
+    expect(await screen.findByRole('option', { name: /German.*German language/ })).toBeInTheDocument();
   });
 
   test('widget action', async () => {
