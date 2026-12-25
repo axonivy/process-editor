@@ -1,0 +1,57 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/process.json",
+  "id" : "1A2A38D1E1F64306",
+  "config" : {
+    "data" : "screenshot.acm.userTaskBoundaryData"
+  },
+  "elements" : [ {
+      "id" : "f0",
+      "type" : "RequestStart",
+      "name" : "",
+      "config" : {
+        "signature" : "start"
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 64 }
+      },
+      "connect" : [
+        { "id" : "f2", "to" : "f3" }
+      ]
+    }, {
+      "id" : "f1",
+      "type" : "TaskEnd",
+      "visual" : {
+        "at" : { "x" : 352, "y" : 64 }
+      }
+    }, {
+      "id" : "f3",
+      "type" : "UserTask",
+      "name" : "check financial obligations",
+      "config" : {
+        "dialog" : "process.test.project.screenshot.hd:start()"
+      },
+      "visual" : {
+        "at" : { "x" : 224, "y" : 64 }
+      },
+      "boundaries" : [ {
+          "id" : "f5",
+          "type" : "SignalBoundaryEvent",
+          "name" : "credit:amount:changed",
+          "visual" : {
+            "at" : { "x" : 256, "y" : 104 }
+          },
+          "connect" : [
+            { "id" : "f7", "to" : "f6" }
+          ]
+        } ],
+      "connect" : [
+        { "id" : "f4", "to" : "f1", "color" : "default" }
+      ]
+    }, {
+      "id" : "f6",
+      "type" : "TaskEnd",
+      "visual" : {
+        "at" : { "x" : 352, "y" : 104 }
+      }
+    } ]
+}

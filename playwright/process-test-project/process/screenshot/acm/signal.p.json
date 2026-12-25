@@ -1,0 +1,187 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/process.json",
+  "id" : "1A2A373E229AEC1E",
+  "config" : {
+    "data" : "screenshot.acm.signalData"
+  },
+  "elements" : [ {
+      "id" : "f0",
+      "type" : "RequestStart",
+      "name" : "",
+      "config" : {
+        "signature" : "start"
+      },
+      "visual" : {
+        "at" : { "x" : 112, "y" : 464 }
+      },
+      "connect" : [
+        { "id" : "f9", "to" : "f8" }
+      ]
+    }, {
+      "id" : "f3",
+      "type" : "Script",
+      "name" : [
+        "Send Signal",
+        "user:created"
+      ],
+      "visual" : {
+        "at" : { "x" : 392, "y" : 464 },
+        "size" : { "width" : 128, "height" : 62 }
+      },
+      "connect" : [
+        { "id" : "f6", "to" : "f5" }
+      ]
+    }, {
+      "id" : "f5",
+      "type" : "TaskEnd",
+      "visual" : {
+        "at" : { "x" : 520, "y" : 464 }
+      }
+    }, {
+      "id" : "f7",
+      "type" : "SignalStartEvent",
+      "name" : "user:created",
+      "visual" : {
+        "at" : { "x" : 112, "y" : 616 }
+      },
+      "connect" : [
+        { "id" : "f16", "to" : "f11" }
+      ]
+    }, {
+      "id" : "f8",
+      "type" : "DialogCall",
+      "name" : "Add user data",
+      "config" : {
+        "dialog" : "process.test.project.screenshot.hd:start()"
+      },
+      "visual" : {
+        "at" : { "x" : 240, "y" : 464 }
+      },
+      "connect" : [
+        { "id" : "f10", "to" : "f3" }
+      ]
+    }, {
+      "id" : "f11",
+      "type" : "UserTask",
+      "name" : "Set up workstation",
+      "config" : {
+        "dialog" : "process.test.project.screenshot.hd:start()"
+      },
+      "visual" : {
+        "at" : { "x" : 240, "y" : 616 }
+      },
+      "boundaries" : [ {
+          "id" : "f13",
+          "type" : "SignalBoundaryEvent",
+          "name" : "admin:quit:[userKey]",
+          "visual" : {
+            "at" : { "x" : 272, "y" : 656 }
+          },
+          "connect" : [
+            { "id" : "f15", "to" : "f14", "via" : [ { "x" : 272, "y" : 752 } ] }
+          ]
+        } ],
+      "connect" : [
+        { "id" : "f17", "to" : "f12" }
+      ]
+    }, {
+      "id" : "f12",
+      "type" : "TaskEnd",
+      "visual" : {
+        "at" : { "x" : 376, "y" : 616 }
+      }
+    }, {
+      "id" : "f14",
+      "type" : "Script",
+      "name" : "Log data",
+      "visual" : {
+        "at" : { "x" : 376, "y" : 752 }
+      },
+      "connect" : [
+        { "id" : "f19", "to" : "f18" }
+      ]
+    }, {
+      "id" : "f18",
+      "type" : "TaskEnd",
+      "visual" : {
+        "at" : { "x" : 520, "y" : 752 }
+      }
+    }, {
+      "id" : "f20",
+      "type" : "SignalStartEvent",
+      "name" : "user:created",
+      "visual" : {
+        "at" : { "x" : 112, "y" : 912 }
+      },
+      "connect" : [
+        { "id" : "f21", "to" : "f22" }
+      ]
+    }, {
+      "id" : "f22",
+      "type" : "UserTask",
+      "name" : "Set up office key",
+      "config" : {
+        "dialog" : "process.test.project.screenshot.hd:start()"
+      },
+      "visual" : {
+        "at" : { "x" : 240, "y" : 912 }
+      },
+      "boundaries" : [ {
+          "id" : "f23",
+          "type" : "SignalBoundaryEvent",
+          "name" : "admin:quit:[userKey]",
+          "visual" : {
+            "at" : { "x" : 272, "y" : 952 }
+          },
+          "connect" : [
+            { "id" : "f30", "to" : "f27", "via" : [ { "x" : 272, "y" : 1024 } ] }
+          ]
+        } ],
+      "connect" : [
+        { "id" : "f25", "to" : "f26" }
+      ]
+    }, {
+      "id" : "f26",
+      "type" : "TaskEnd",
+      "visual" : {
+        "at" : { "x" : 376, "y" : 912 }
+      }
+    }, {
+      "id" : "f27",
+      "type" : "Script",
+      "name" : "Log data",
+      "visual" : {
+        "at" : { "x" : 376, "y" : 1024 }
+      },
+      "connect" : [
+        { "id" : "f28", "to" : "f29" }
+      ]
+    }, {
+      "id" : "f29",
+      "type" : "TaskEnd",
+      "visual" : {
+        "at" : { "x" : 520, "y" : 1024 }
+      }
+    } ],
+  "layout" : {
+    "lanes" : [ {
+        "name" : "HR Manager",
+        "offset" : 400,
+        "size" : 128,
+        "lanes" : [ ]
+      }, {
+        "name" : "IT Manager",
+        "offset" : 24,
+        "size" : 264,
+        "lanes" : [ ]
+      }, {
+        "name" : "Office manager",
+        "offset" : 32,
+        "size" : 248,
+        "lanes" : [ ]
+      } ],
+    "colors" : {
+      "red" : "#000000"
+    }
+  }
+}

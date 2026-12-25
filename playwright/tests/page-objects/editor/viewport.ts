@@ -49,6 +49,16 @@ export class ViewportBar {
     await expect(this.graph).toHaveAttribute('transform', expected);
   }
 
+  async waitForGraphTransformStable() {
+    let last: string | null = null;
+    await expect(async () => {
+      const current = await this.graph.getAttribute('transform');
+      const stable = current === last;
+      last = current;
+      expect(stable).toBe(true);
+    }).toPass({ intervals: [100, 100, 100, 200] });
+  }
+
   async expectGridOriginPosition() {
     await this.expectGridPosition({ x: 0, y: 0 });
   }

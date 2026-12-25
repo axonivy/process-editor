@@ -1,0 +1,123 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/process.json",
+  "id" : "1A2A32991DC101FD",
+  "config" : {
+    "data" : "screenshot.workflow.withTaskSwitchDetailData"
+  },
+  "elements" : [ {
+      "id" : "f0",
+      "type" : "RequestStart",
+      "name" : "Process Start",
+      "config" : {
+        "signature" : "start"
+      },
+      "visual" : {
+        "at" : { "x" : 456, "y" : 384 }
+      },
+      "connect" : [
+        { "id" : "f2", "to" : "f3", "var" : "in1" }
+      ]
+    }, {
+      "id" : "f1",
+      "type" : "TaskEnd",
+      "name" : "Process End",
+      "visual" : {
+        "at" : { "x" : 1088, "y" : 384 }
+      }
+    }, {
+      "id" : "f3",
+      "type" : "TaskSwitchGateway",
+      "name" : [
+        "Task Switch:",
+        "Assign task to a user"
+      ],
+      "config" : {
+        "tasks" : [ {
+            "id" : "TaskA"
+          } ]
+      },
+      "visual" : {
+        "at" : { "x" : 784, "y" : 384 }
+      },
+      "connect" : [
+        { "id" : "f4", "to" : "f1", "color" : "default", "condition" : "ivp==\"TaskA.ivp\"" }
+      ]
+    }, {
+      "id" : "f5",
+      "type" : "ProcessAnnotation",
+      "name" : [
+        "Task 1",
+        "CREATED / RESUMED"
+      ],
+      "visual" : {
+        "at" : { "x" : 568, "y" : 344 }
+      }
+    }, {
+      "id" : "f6",
+      "type" : "ProcessAnnotation",
+      "name" : [
+        "Task 1",
+        "READY FOR JOIN"
+      ],
+      "visual" : {
+        "at" : { "x" : 680, "y" : 256 },
+        "size" : { "width" : 118, "height" : 54 }
+      },
+      "connect" : [
+        { "id" : "f11", "to" : "f3" }
+      ]
+    }, {
+      "id" : "f7",
+      "type" : "ProcessAnnotation",
+      "name" : [
+        "Task 1",
+        "JOINING"
+      ],
+      "visual" : {
+        "at" : { "x" : 784, "y" : 256 },
+        "size" : { "width" : 62, "height" : 54 }
+      },
+      "connect" : [
+        { "id" : "f12", "to" : "f3" }
+      ]
+    }, {
+      "id" : "f8",
+      "type" : "ProcessAnnotation",
+      "name" : [
+        "Task 1",
+        "DONE"
+      ],
+      "visual" : {
+        "at" : { "x" : 856, "y" : 256 },
+        "size" : { "width" : 50, "height" : 52 }
+      },
+      "connect" : [
+        { "id" : "f13", "to" : "f3" }
+      ]
+    }, {
+      "id" : "f9",
+      "type" : "ProcessAnnotation",
+      "name" : [
+        "Task 2",
+        "SUSPENDED"
+      ],
+      "visual" : {
+        "at" : { "x" : 952, "y" : 480 },
+        "size" : { "width" : 102, "height" : 54 }
+      },
+      "connect" : [
+        { "id" : "f14", "to" : "f3" }
+      ]
+    }, {
+      "id" : "f10",
+      "type" : "ProcessAnnotation",
+      "name" : [
+        "Task 2",
+        "RESUMED"
+      ],
+      "visual" : {
+        "at" : { "x" : 997, "y" : 347 },
+        "size" : { "width" : 86, "height" : 54 }
+      }
+    } ]
+}
