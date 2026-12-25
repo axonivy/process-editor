@@ -70,6 +70,14 @@
       "button": "Fullsize Code Editor",
       "title": "Code"
     },
+    "dialog": {
+      "code": {
+        "description": "Choose an item from the tabs below to insert at the current cursor position.",
+        "title": "Insert into code"
+      },
+      "description": "Browse the available options and select one to use in the current field.",
+      "title": "Select an item"
+    },
     "condition": {
       "info": "Generated Condition",
       "title": "Condition"
@@ -88,6 +96,7 @@
       "add": "Add Role to {{role}}",
       "addFailed": "Failed to add new role",
       "addSuccess": "Role successfully added",
+      "description": "Browse available roles and select the role to use.",
       "message": {
         "newRoleAlreadyExists": "A role with that name already exists"
       },

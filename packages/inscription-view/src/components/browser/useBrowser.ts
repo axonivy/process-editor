@@ -1,6 +1,5 @@
-import type { IvyIcons } from '@axonivy/ui-icons';
+import type { BrowserResult, Browser as UiBrowser } from '@axonivy/ui-components';
 import { useState } from 'react';
-import type { Tab } from '../widgets/tab/Tab';
 import type { ATTRIBUTE_BROWSER_ID } from './attribute/AttributeBrowser';
 import type { CMS_BROWSER_ID } from './cms/CmsBrowser';
 import type { CONDITION_BUILDER_ID } from './conditionBuilder/useConditionBuilder';
@@ -18,13 +17,9 @@ export type BrowserType =
   | typeof ROLE_BROWSER
   | typeof CONDITION_BUILDER_ID;
 
-export type BrowserValue<TData = unknown> = { value: string; firstLine?: string; data?: TData };
+export type BrowserValue<TData = unknown> = BrowserResult<TData>;
 
-export type UseBrowserImplReturnValue = Omit<Tab, 'id'> & {
-  id: BrowserType;
-  accept: () => BrowserValue;
-  icon: IvyIcons;
-};
+export type UseBrowserImplReturnValue = UiBrowser & { id: BrowserType };
 
 export type UseBrowserReturnValue = {
   open: boolean;

@@ -1,194 +1,73 @@
 import type { Function } from '@axonivy/process-editor-inscription-protocol';
-import { dataTableHelper, TableBody, TableFooter, useTableKeyHandler } from '@axonivy/ui-components';
+import { useBrowser, type Browser, type BrowserNode, type DataTableFeatures } from '@axonivy/ui-components';
 import { IvyIcons } from '@axonivy/ui-icons';
-import { useTable } from '@tanstack/react-table';
-import { useVirtualizer } from '@tanstack/react-virtual';
+import type { Row } from '@tanstack/react-table';
 import DOMPurify from 'dompurify';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useEditorContext } from '../../../context/useEditorContext';
 import { useMeta } from '../../../context/useMeta';
-import { ExpandableCell } from '../../widgets/table/cell/ExpandableCell';
-import { TableShowMore } from '../../widgets/table/footer/TableFooter';
-import { SearchTable } from '../../widgets/table/table/Table';
-import BrowserTableRow from '../BrowserTableRow';
-import type { BrowserValue, UseBrowserImplReturnValue } from '../useBrowser';
+import { functionTreeData } from './function-tree-data';
 import { getParentNames } from './parent-name';
 
 export const FUNCTION_BROWSER_ID = 'func' as const;
 
-export const useFuncBrowser = (onDoubleClick: () => void): UseBrowserImplReturnValue => {
+export const useFuncBrowser = (): Browser & {
+  id: typeof FUNCTION_BROWSER_ID;
+  pagination: NonNullable<Browser['pagination']>;
+} => {
   const { t } = useTranslation();
-  const [value, setValue] = useState<BrowserValue>({ value: '' });
+  const { context } = useEditorContext();
+  const { data: functions } = useMeta('meta/scripting/functions', undefined, []);
+  const tree = useMemo(() => functionTreeData(functions, t('browser.function.noType')), [functions, t]);
+  const browser = useBrowser(tree, { expandedState: { 0: true } });
+  useEffect(() => {
+    const subscription = browser.table.atoms.globalFilter.subscribe(() => {
+      const filter = browser.table.atoms.globalFilter.get();
+      browser.table.setExpanded(filter.length > 0 ? true : { 0: true });
+      browser.table.setRowSelection({});
+    });
+    return () => subscription.unsubscribe();
+  }, [browser.table]);
+  const selectedRow = browser.table.getSelectedRowModel().flatRows[0];
+  const selectedFunction = selectedRow?.original.data as Function | undefined;
+  const parentFunction = selectedRow?.getParentRow()?.original.data as Function | undefined;
+  const selectedType = parentFunction?.returnType ?? selectedFunction?.returnType;
+  const { data: doc } = useMeta(
+    'meta/scripting/apiDoc',
+    {
+      context,
+      method: selectedFunction?.name ?? '',
+      paramTypes: selectedFunction?.params.map(param => param.type) ?? [],
+      type: selectedType ? `${selectedType.packageName}.${selectedType.simpleName}` : ''
+    },
+    ''
+  );
+
   return {
     id: FUNCTION_BROWSER_ID,
     name: t('browser.function.title'),
-    content: <FunctionBrowser value={value.value} onChange={setValue} onDoubleClick={onDoubleClick} />,
-    accept: () => value,
-    icon: IvyIcons.Function
+    icon: IvyIcons.Function,
+    browser,
+    virtualized: true,
+    pagination: {
+      pageSize: 100,
+      loadMoreLabel: (visibleRows, totalRows) => t('browser.function.loadMore', { rowNumber: visibleRows, rowCount: totalRows })
+    },
+    infoProvider: row => functionInfo(row, doc),
+    applyModifier: row => ({ value: row ? getParentNames(row).reverse().join('.') : '' })
   };
 };
 
-type FunctionBrowserProps = {
-  value: string;
-  onChange: (value: BrowserValue) => void;
-  onDoubleClick: () => void;
-};
-
-const { columnHelper, tableOptions } = dataTableHelper<Function>();
-
-const FunctionBrowser = ({ value, onChange, onDoubleClick }: FunctionBrowserProps) => {
-  const { t } = useTranslation();
-  const { context } = useEditorContext();
-  const [method, setMethod] = useState('');
-  const [paramTypes, setParamTypes] = useState<string[]>([]);
-  const [type, setType] = useState('');
-  const { data: tree } = useMeta('meta/scripting/functions', undefined, []);
-  const { data: doc } = useMeta('meta/scripting/apiDoc', { context, method, paramTypes, type }, '');
-  const sortedTree = useMemo(() => {
-    if (!tree || tree.length === 0) {
-      return [];
-    }
-
-    const sortedReturnTypes = tree
-      .map(entry => entry.returnType)
-      .filter(returnType => returnType)
-      .map(returnType => ({
-        ...returnType,
-        functions: returnType.functions.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' }))
-      }));
-
-    return tree.map<Function>((entry, index) => ({
-      ...entry,
-      returnType: sortedReturnTypes[index] ?? entry.returnType
-    }));
-  }, [tree]);
-
-  const [rowNumber, setRowNumber] = useState(100);
-
-  const [selectedFunctionDoc, setSelectedFunctionDoc] = useState('');
-  const [showHelper, setShowHelper] = useState(false);
-
-  const columns = useMemo(
-    () =>
-      columnHelper.columns([
-        columnHelper.accessor(
-          row =>
-            `${row.name.split('.').pop()}${
-              row.isField === false ? `(${row.params.map(param => param.type.split('.').pop()).join(', ')})` : ''
-            }`,
-          {
-            id: 'name',
-            cell: cell => {
-              return (
-                <ExpandableCell
-                  cell={cell}
-                  title={cell.row.original.name}
-                  icon={cell.row.original.isField ? IvyIcons.FolderOpen : IvyIcons.Function}
-                  additionalInfo={cell.row.original.returnType ? cell.row.original.returnType.simpleName : t('browser.function.noType')}
-                />
-              );
-            }
-          }
-        )
-      ]),
-    [t]
-  );
-
-  const table = useTable({
-    ...tableOptions,
-    data: sortedTree,
-    columns: columns,
-    initialState: {
-      expanded: { [0]: true }
-    },
-    filterFromLeafRows: true,
-    enableRowSelection: true,
-    enableMultiRowSelection: false,
-    enableSubRowSelection: false,
-    getSubRows: row => (row.returnType ? row.returnType.functions : [])
-  });
-  const { handleKeyDown } = useTableKeyHandler({ table, data: sortedTree });
-  const { rows } = table.getRowModel();
-  const parentRef = useRef<HTMLTableElement>(null);
-
-  const virtualizer = useVirtualizer({
-    count: rows.length > 0 ? Math.min(rows.length, rowNumber) : 0,
-    getScrollElement: () => parentRef.current,
-    estimateSize: () => 30,
-    overscan: 20
-  });
-
-  useEffect(() => {
-    const subscription = table.atoms.rowSelection.subscribe(() => {
-      const selectedRow = table.getSelectedRowModel().flatRows[0];
-      if (selectedRow === undefined) {
-        setShowHelper(false);
-        onChange({ value: '' });
-        return;
-      }
-      //setup correct functionName for the accept-method
-      const parentNames = getParentNames(selectedRow);
-      const selectedName = parentNames.reverse().join('.');
-      onChange({ value: selectedName });
-
-      //setup Meta-Call for docApi
-      const parentRow = selectedRow.getParentRow();
-
-      setType(
-        parentRow
-          ? parentRow.original.returnType.packageName + '.' + parentRow.original.returnType.simpleName
-          : selectedRow.original.returnType.packageName + '.' + selectedRow.original.returnType.simpleName
-      );
-      setMethod(selectedRow.original.name);
-      setParamTypes(selectedRow.original.params.map(param => param.type));
-      //setup Helpertext
-      setSelectedFunctionDoc(doc);
-      setShowHelper(true);
-    });
-    return () => subscription.unsubscribe();
-  }, [doc, onChange, table]);
-
+const functionInfo = (row: Row<DataTableFeatures, BrowserNode> | undefined, doc: string) => {
+  if (!row) {
+    return undefined;
+  }
+  const value = getParentNames(row).reverse().join('.');
   return (
-    <>
-      <SearchTable
-        table={table}
-        onSearchChange={filter => {
-          table.setExpanded(filter.length > 0 ? true : { [0]: true });
-          table.setRowSelection({});
-          setRowNumber(100);
-        }}
-        onKeyDown={e => handleKeyDown(e, onDoubleClick)}
-        ref={parentRef}
-      >
-        <TableBody>
-          {rows.some(row => row.depth === 1 && row.getIsExpanded())
-            ? virtualizer.getVirtualItems().map(virtualRow => {
-                const row = rows[virtualRow.index];
-                if (row === undefined) {
-                  return null;
-                }
-                return <BrowserTableRow key={row.id} row={row} onDoubleClick={onDoubleClick} />;
-              })
-            : table.getRowModel().rows.map(row => <BrowserTableRow key={row.id} row={row} onDoubleClick={onDoubleClick} />)}
-        </TableBody>
-        {rowNumber < rows.length && (
-          <TableFooter>
-            <TableShowMore
-              colSpan={columns.length}
-              showMore={() => setRowNumber(old => old + 100)}
-              helpertext={t('browser.function.loadMore', { rowNumber, rowCount: rows.length })}
-            />
-          </TableFooter>
-        )}
-      </SearchTable>
-      {showHelper && (
-        <pre
-          className='browser-helptext'
-          // eslint-disable-next-line @eslint-react/dom-no-dangerously-set-innerhtml
-          dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(`<b>${value}</b>${selectedFunctionDoc}`) }}
-        />
-      )}
-    </>
+    <pre
+      // eslint-disable-next-line @eslint-react/dom-no-dangerously-set-innerhtml
+      dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(`<b>${value}</b>${doc}`) }}
+    />
   );
 };

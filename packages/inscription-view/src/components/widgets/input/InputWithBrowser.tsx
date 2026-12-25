@@ -9,9 +9,19 @@ type InputWithBrowserProps = InputProps & {
   browsers: BrowserType[];
   typeFilter?: CmsTypeFilter;
   modifyAction?: (value: string) => string;
+  browserHeaderTitle?: string;
+  browserHeaderDescription?: string;
 };
 
-const InputWithBrowser = ({ onChange, browsers, typeFilter, modifyAction, ...props }: InputWithBrowserProps) => {
+const InputWithBrowser = ({
+  onChange,
+  browsers,
+  typeFilter,
+  modifyAction,
+  browserHeaderTitle,
+  browserHeaderDescription,
+  ...props
+}: InputWithBrowserProps) => {
   const browser = useBrowser();
   const path = usePath();
 
@@ -22,6 +32,8 @@ const InputWithBrowser = ({ onChange, browsers, typeFilter, modifyAction, ...pro
         {...browser}
         types={browsers}
         cmsOptions={{ noApiCall: true, typeFilter: typeFilter }}
+        headerTitle={browserHeaderTitle}
+        headerDescription={browserHeaderDescription}
         accept={(change: BrowserValue) => onChange(modifyAction ? modifyAction(change.value) : change.value)}
         location={path}
       />

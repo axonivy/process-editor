@@ -34,6 +34,12 @@
   opacity: 1;
 }
 body {
+  .ui-dialog-overlay {
+    z-index: 1001;
+  }
+  .ui-dialog-content {
+    z-index: 1002;
+  }
   .ui-select-content,
   .ui-popover-content:not(.quick-action-ui),
   .ui-tooltip-content {
