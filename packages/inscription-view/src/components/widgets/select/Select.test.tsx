@@ -29,7 +29,7 @@ describe('Select', () => {
 
     await userEvent.click(select);
     expect(select).toHaveTextContent('label');
-    expect(screen.getByRole('listbox')).toBeInTheDocument();
+    expect(await screen.findByRole('listbox')).toBeInTheDocument();
     expect(await screen.findAllByRole('option')).toHaveLength(2);
     expect(screen.getByRole('option', { name: 'label' })).toHaveAttribute('aria-selected', 'true');
     expect(screen.getByRole('option', { name: 'test' })).toHaveAttribute('aria-selected', 'false');
