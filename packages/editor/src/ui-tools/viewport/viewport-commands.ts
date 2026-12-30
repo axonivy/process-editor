@@ -95,12 +95,16 @@ function isSelectedOrHasSelectedAncestor(element: GModelElement): boolean {
   }
 }
 
+function shouldAnimateViewport(animate: boolean): boolean {
+  return animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
 @injectable()
 export class IvyFitToScreenCommand extends FitToScreenCommand {
   static override readonly KIND = FitToScreenAction.KIND;
 
   constructor(@inject(TYPES.Action) protected override readonly action: FitToScreenAction) {
-    super(action);
+    super({ ...action, animate: shouldAnimateViewport(action.animate) });
   }
 
   override getNewViewport(bounds: Bounds, model: GModelRoot): Viewport | undefined {

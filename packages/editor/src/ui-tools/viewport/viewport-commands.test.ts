@@ -1,6 +1,6 @@
 import { createFeatureSet, FitToScreenAction } from '@eclipse-glsp/client';
 import { SGraphImpl, defaultViewerOptions, viewportFeature } from 'sprotty';
-import { describe, expect, test } from 'vitest';
+import { describe, expect, test, vi } from 'vitest';
 import { ActivityNode, Edge, MulitlineEditLabel } from '../../diagram/model';
 import { IvyFitToScreenCommand, moveIntoViewport } from './viewport-commands';
 
@@ -19,6 +19,10 @@ class TestFitToScreenCommand extends IvyFitToScreenCommand {
   fit(root: SGraphImpl) {
     this.initialize(root);
     return this.newViewport;
+  }
+
+  get isAnimated() {
+    return this.animate;
   }
 }
 
@@ -55,6 +59,23 @@ function viewportRoot() {
 }
 
 describe('IvyFitToScreenCommand', () => {
+  test.each([
+    { prefersReducedMotion: true, animate: true, expected: false },
+    { prefersReducedMotion: false, animate: true, expected: true },
+    { prefersReducedMotion: true, animate: false, expected: false }
+  ])('sets viewport animation to $expected when reducedMotion=$prefersReducedMotion and animate=$animate', ({ prefersReducedMotion, animate, expected }) => {
+    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    Object.defineProperty(mediaQuery, 'matches', { value: prefersReducedMotion });
+    const matchMedia = vi.spyOn(window, 'matchMedia').mockReturnValue(mediaQuery);
+    try {
+      const command = new TestFitToScreenCommand(FitToScreenAction.create([], { animate }));
+
+      expect(command.isAnimated).toBe(expected);
+    } finally {
+      matchMedia.mockRestore();
+    }
+  });
+
   test('includes multiline label bounds when fitting all elements', () => {
     const root = viewportRoot();
     const node = addNode(root, 'node', 100);
