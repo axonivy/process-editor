@@ -61,7 +61,7 @@ test.describe('Browsers', () => {
     await section.currentLocator().locator('.script-area').click();
     await section.currentLocator().getByLabel('Browser').click();
     const browser = new Browser(page);
-    await browser.table.getByRole('row', { name: 'NAME: VARCHAR', exact: true }).click();
+    await browser.table.getByRole('row', { name: 'NAME: CHARACTER VARYING', exact: true }).click();
     await expect(browser.help).toContainText('NAME');
     await screenshot(browser.dialog, 'browser-dbColumn.png');
   });
