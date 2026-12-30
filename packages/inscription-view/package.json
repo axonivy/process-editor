@@ -21,7 +21,7 @@
     "@tanstack/react-virtual": "^3.14.10",
     "dompurify": "^3.4.12",
     "immer": "^11.1.18",
-    "monaco-editor": "^0.56.0",
+    "monaco-editor": "^0.58.0",
     "react-aria": "^3.51.0",
     "react-error-boundary": "^6.1.3"
   },
