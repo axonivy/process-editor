@@ -1,0 +1,37 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/process.json",
+  "id" : "1A2C637944D563DE",
+  "config" : {
+    "data" : "screenshot.acm.signalStartData"
+  },
+  "elements" : [ {
+      "id" : "f0",
+      "type" : "SignalStartEvent",
+      "name" : "user:created",
+      "visual" : {
+        "at" : { "x" : 104, "y" : 112 }
+      },
+      "connect" : [
+        { "id" : "f2", "to" : "f1" }
+      ]
+    }, {
+      "id" : "f1",
+      "type" : "UserTask",
+      "name" : "Log user creation",
+      "config" : {
+        "dialog" : "process.test.project.hd:start()"
+      },
+      "visual" : {
+        "at" : { "x" : 240, "y" : 112 }
+      },
+      "connect" : [
+        { "id" : "f4", "to" : "f3" }
+      ]
+    }, {
+      "id" : "f3",
+      "type" : "TaskEnd",
+      "visual" : {
+        "at" : { "x" : 384, "y" : 112 }
+      }
+    } ]
+}

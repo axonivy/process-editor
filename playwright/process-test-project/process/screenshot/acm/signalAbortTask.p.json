@@ -1,0 +1,82 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/process.json",
+  "id" : "1A2C6340D10DFD74",
+  "config" : {
+    "data" : "screenshot.acm.signalAbortTaskData"
+  },
+  "elements" : [ {
+      "id" : "f0",
+      "type" : "RequestStart",
+      "name" : "",
+      "config" : {
+        "signature" : "start"
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 64 }
+      },
+      "connect" : [
+        { "id" : "f2", "to" : "f3" }
+      ]
+    }, {
+      "id" : "f1",
+      "type" : "TaskEnd",
+      "visual" : {
+        "at" : { "x" : 608, "y" : 64 }
+      }
+    }, {
+      "id" : "f3",
+      "type" : "UserTask",
+      "name" : "Task for Office Manager",
+      "config" : {
+        "dialog" : "process.test.project.hd:start()"
+      },
+      "visual" : {
+        "at" : { "x" : 232, "y" : 63 },
+        "size" : { "width" : 128, "height" : 62 }
+      },
+      "boundaries" : [ {
+          "id" : "f9",
+          "type" : "SignalBoundaryEvent",
+          "name" : "admin:quit",
+          "visual" : {
+            "at" : { "x" : 272, "y" : 104 },
+            "labelOffset" : { "x" : 49, "y" : 33 }
+          },
+          "connect" : [
+            { "id" : "f11", "to" : "f10" }
+          ]
+        } ],
+      "connect" : [
+        { "id" : "f4", "to" : "f5", "color" : "default" }
+      ]
+    }, {
+      "id" : "f5",
+      "type" : "TaskSwitchEvent",
+      "name" : "System Task",
+      "visual" : {
+        "at" : { "x" : 360, "y" : 64 }
+      },
+      "connect" : [
+        { "id" : "f6", "to" : "f7", "color" : "default" }
+      ]
+    }, {
+      "id" : "f7",
+      "type" : "Script",
+      "name" : [
+        "send Signal",
+        "admin:quit"
+      ],
+      "visual" : {
+        "at" : { "x" : 496, "y" : 64 }
+      },
+      "connect" : [
+        { "id" : "f8", "to" : "f1", "color" : "default" }
+      ]
+    }, {
+      "id" : "f10",
+      "type" : "TaskEnd",
+      "visual" : {
+        "at" : { "x" : 272, "y" : 176 }
+      }
+    } ]
+}

@@ -135,6 +135,36 @@ test('acm-userTaskSignal', async ({ page }) => {
   await screenshotGraph(editor, 'acm-userTaskSignal.png');
 });
 
+test('acm-signalBoundary', async ({ page }) => {
+  const editor = await ProcessEditor.openProcess(page, { file: 'process/screenshot/acm/signal.p.json' });
+  await editor.viewport().triggerFitToScreen();
+  await editor.multiSelect(
+    [
+      editor.elementByPid('1A2A373E229AEC1E-f20'),
+      editor.elementByPid('1A2A373E229AEC1E-f22'),
+      editor.elementByPid('1A2A373E229AEC1E-f23'),
+      editor.elementByPid('1A2A373E229AEC1E-f26'),
+      editor.elementByPid('1A2A373E229AEC1E-f27'),
+      editor.elementByPid('1A2A373E229AEC1E-f29')
+    ],
+    cmdCtrl()
+  );
+  await screenshotGraph(editor, 'acm-signalBoundary.png');
+});
+
+test('acm-signalAbortTask', async ({ page }) => {
+  const editor = await ProcessEditor.openProcess(page, { file: 'process/screenshot/acm/signalAbortTask.p.json' });
+  await screenshotGraph(editor, 'acm-signalAbortTask.png');
+});
+
+test('acm-signalStart', async ({ page }) => {
+  const editor = await ProcessEditor.openProcess(page, {
+    file: 'process/screenshot/acm/signalStart.p.json',
+    waitFor: '.start\\:signalStartEvent'
+  });
+  await screenshotGraph(editor, 'acm-signalStart.png');
+});
+
 async function screenshot(page: Page, name: string, size?: { width?: number; height?: number }) {
   await page.setViewportSize({ width: size?.width ?? 700, height: size?.height ?? 550 });
   const dir = process.env.SCREENSHOT_DIR ?? './target';
