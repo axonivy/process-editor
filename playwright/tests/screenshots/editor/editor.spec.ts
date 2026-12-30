@@ -165,6 +165,11 @@ test('acm-signalStart', async ({ page }) => {
   await screenshotGraph(editor, 'acm-signalStart.png');
 });
 
+test('testing-invoice', async ({ page }) => {
+  const editor = await ProcessEditor.openProcess(page, { file: 'process/screenshot/testing/invoice.p.json' });
+  await screenshotGraph(editor, 'testing-invoice.png');
+});
+
 async function screenshot(page: Page, name: string, size?: { width?: number; height?: number }) {
   await page.setViewportSize({ width: size?.width ?? 700, height: size?.height ?? 550 });
   const dir = process.env.SCREENSHOT_DIR ?? './target';
