@@ -28,6 +28,9 @@
       "id" : "f3",
       "type" : "UserTask",
       "name" : "User Task",
+      "config" : {
+        "dialog" : "process.test.project.hd:start()"
+      },
       "visual" : {
         "at" : { "x" : 592, "y" : 360 }
       },
