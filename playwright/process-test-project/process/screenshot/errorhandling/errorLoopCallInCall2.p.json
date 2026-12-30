@@ -1,0 +1,34 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/process.json",
+  "id" : "1A2C668B826A6128",
+  "kind" : "CALLABLE_SUB",
+  "config" : {
+    "data" : "screenshot.errorhandling.errorLoopCallInCall2Data"
+  },
+  "elements" : [ {
+      "id" : "f0",
+      "type" : "CallSubStart",
+      "name" : "call()",
+      "config" : {
+        "signature" : "call"
+      },
+      "visual" : {
+        "at" : { "x" : 152, "y" : 64 }
+      },
+      "connect" : [
+        { "id" : "f2", "to" : "f1" }
+      ]
+    }, {
+      "id" : "f1",
+      "type" : "ErrorEnd",
+      "name" : "test:loop",
+      "config" : {
+        "throws" : {
+          "error" : "test:error"
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 288, "y" : 64 }
+      }
+    } ]
+}

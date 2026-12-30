@@ -1,0 +1,91 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/process.json",
+  "id" : "1A2C6452C4DEB9A8",
+  "config" : {
+    "data" : "screenshot.errorhandling.throwErrorEndEventData"
+  },
+  "elements" : [ {
+      "id" : "f0",
+      "type" : "RequestStart",
+      "name" : "Start Check Stock",
+      "config" : {
+        "signature" : "start"
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 64 }
+      },
+      "connect" : [
+        { "id" : "f2", "to" : "f3" }
+      ]
+    }, {
+      "id" : "f1",
+      "type" : "TaskEnd",
+      "name" : "End Check Stock",
+      "visual" : {
+        "at" : { "x" : 696, "y" : 64 }
+      }
+    }, {
+      "id" : "f3",
+      "type" : "Script",
+      "name" : [
+        "Read available",
+        "items"
+      ],
+      "visual" : {
+        "at" : { "x" : 248, "y" : 64 },
+        "size" : { "width" : 136, "height" : 62 }
+      },
+      "connect" : [
+        { "id" : "f4", "to" : "f5", "color" : "default" }
+      ]
+    }, {
+      "id" : "f5",
+      "type" : "Alternative",
+      "name" : "Enough items?",
+      "config" : {
+        "conditions" : {
+          "f6" : "true"
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 400, "y" : 64 },
+        "labelOffset" : { "y" : -24 }
+      },
+      "connect" : [
+        { "id" : "f6", "to" : "f9", "label" : {
+            "name" : "yes",
+            "offset" : { "x" : -3, "y" : 14 }
+          }, "color" : "default" },
+        { "id" : "f8", "to" : "f7", "label" : {
+            "name" : "no",
+            "offset" : { "x" : -15, "y" : 2 }
+          } }
+      ]
+    }, {
+      "id" : "f7",
+      "type" : "ErrorEnd",
+      "name" : "out_of_stock",
+      "config" : {
+        "throws" : {
+          "error" : "test:error"
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 400, "y" : 168 }
+      }
+    }, {
+      "id" : "f9",
+      "type" : "Script",
+      "name" : [
+        "Update available",
+        "items"
+      ],
+      "visual" : {
+        "at" : { "x" : 568, "y" : 64 },
+        "size" : { "width" : 136, "height" : 62 }
+      },
+      "connect" : [
+        { "id" : "f10", "to" : "f1", "color" : "default" }
+      ]
+    } ]
+}

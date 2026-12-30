@@ -1,0 +1,87 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/process.json",
+  "id" : "1A2C64A3BED651B5",
+  "kind" : "CALLABLE_SUB",
+  "config" : {
+    "data" : "screenshot.errorhandling.rethrowErrorData"
+  },
+  "elements" : [ {
+      "id" : "f0",
+      "type" : "CallSubStart",
+      "name" : "Clarify availability",
+      "config" : {
+        "signature" : "call"
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 64 }
+      },
+      "connect" : [
+        { "id" : "f2", "to" : "f3" }
+      ]
+    }, {
+      "id" : "f1",
+      "type" : "CallSubEnd",
+      "visual" : {
+        "at" : { "x" : 520, "y" : 64 }
+      }
+    }, {
+      "id" : "f3",
+      "type" : "WebServiceCall",
+      "name" : "Call factory",
+      "config" : {
+        "clientId" : "webservice",
+        "operation" : {
+          "name" : "GetGeoIP",
+          "port" : "GeoIPServiceSoap"
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 224, "y" : 64 }
+      },
+      "boundaries" : [ {
+          "id" : "f5",
+          "type" : "ErrorBoundaryEvent",
+          "name" : "catch",
+          "visual" : {
+            "at" : { "x" : 256, "y" : 104 },
+            "labelOffset" : { "x" : 41, "y" : 25 }
+          },
+          "connect" : [
+            { "id" : "f7", "to" : "f6" }
+          ]
+        } ],
+      "connect" : [
+        { "id" : "f4", "to" : "f8", "color" : "default" }
+      ]
+    }, {
+      "id" : "f6",
+      "type" : "ErrorEnd",
+      "name" : "factory:unavailable",
+      "config" : {
+        "throws" : {
+          "error" : "test:error"
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 256, "y" : 192 }
+      }
+    }, {
+      "id" : "f8",
+      "type" : "Database",
+      "name" : "Update database",
+      "config" : {
+        "query" : {
+          "dbName" : "IvySystemDatabase",
+          "sql" : {
+            "table" : "IWA_APPLICATION"
+          }
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 392, "y" : 64 }
+      },
+      "connect" : [
+        { "id" : "f9", "to" : "f1", "color" : "default" }
+      ]
+    } ]
+}

@@ -170,6 +170,66 @@ test('testing-invoice', async ({ page }) => {
   await screenshotGraph(editor, 'testing-invoice.png');
 });
 
+test('errorhandling-throw-error-end-event', async ({ page }) => {
+  const editor = await ProcessEditor.openProcess(page, { file: 'process/screenshot/errorhandling/throwErrorEndEvent.p.json' });
+  await screenshotGraph(editor, 'errorhandling-throw-error-end-event.png');
+});
+
+test('errorhandling-rethrow-error', async ({ page }) => {
+  const editor = await ProcessEditor.openProcess(page, {
+    file: 'process/screenshot/errorhandling/rethrowError.p.json',
+    waitFor: '.start\\:callSubStart'
+  });
+  await screenshotGraph(editor, 'errorhandling-rethrow-error.png');
+});
+
+test('errorhandling-html-error', async ({ page }) => {
+  const editor = await ProcessEditor.openProcess(page, { file: 'process/screenshot/errorhandling/htmlError.p.json' });
+  await screenshotGraph(editor, 'errorhandling-html-error.png');
+});
+
+test('errorhandling-error-boundary-flight', async ({ page }) => {
+  const editor = await ProcessEditor.openProcess(page, { file: 'process/screenshot/errorhandling/errorBoundaryFlight.p.json' });
+  await screenshotGraph(editor, 'errorhandling-error-boundary-flight.png');
+});
+
+test('errorhandling-error-start', async ({ page }) => {
+  const editor = await ProcessEditor.openProcess(page, {
+    file: 'process/screenshot/errorhandling/errorStart.p.json',
+    waitFor: '.start\\:callSubStart'
+  });
+  await screenshotGraph(editor, 'errorhandling-error-start.png');
+});
+
+test('errorhandling-error-loop', async ({ page }) => {
+  const editor = await ProcessEditor.openProcess(page, { file: 'process/screenshot/errorhandling/errorLoop.p.json' });
+  await editor.viewport().triggerFitToScreen();
+  await editor.multiSelect([editor.elementByPid('1A2C65FCBA8914AF-f3')], cmdCtrl());
+  await editor.resetSelection();
+  await screenshotGraph(editor, 'errorhandling-error-loop.png');
+});
+
+test('errorhandling-callincall', async ({ page }) => {
+  const editor = await ProcessEditor.openProcess(page, { file: 'process/screenshot/errorhandling/errorLoopCallInCall.p.json' });
+  await screenshotGraph(editor, 'errorhandling-callincall.png');
+});
+
+test('errorhandling-callincall1', async ({ page }) => {
+  const editor = await ProcessEditor.openProcess(page, {
+    file: 'process/screenshot/errorhandling/errorLoopCallInCall1.p.json',
+    waitFor: '.start\\:callSubStart'
+  });
+  await screenshotGraph(editor, 'errorhandling-callincall1.png');
+});
+
+test('errorhandling-callincall2', async ({ page }) => {
+  const editor = await ProcessEditor.openProcess(page, {
+    file: 'process/screenshot/errorhandling/errorLoopCallInCall2.p.json',
+    waitFor: '.start\\:callSubStart'
+  });
+  await screenshotGraph(editor, 'errorhandling-callincall2.png');
+});
+
 async function screenshot(page: Page, name: string, size?: { width?: number; height?: number }) {
   await page.setViewportSize({ width: size?.width ?? 700, height: size?.height ?? 550 });
   const dir = process.env.SCREENSHOT_DIR ?? './target';
