@@ -203,7 +203,6 @@ test('errorhandling-error-start', async ({ page }) => {
 
 test('errorhandling-error-loop', async ({ page }) => {
   const editor = await ProcessEditor.openProcess(page, { file: 'process/screenshot/errorhandling/errorLoop.p.json' });
-  await editor.viewport().triggerFitToScreen();
   await editor.multiSelect([editor.elementByPid('1A2C65FCBA8914AF-f3')], cmdCtrl());
   await editor.resetSelection();
   await screenshotGraph(editor, 'errorhandling-error-loop.png');
