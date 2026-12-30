@@ -145,7 +145,6 @@ async function screenshot(page: Page, name: string, size?: { width?: number; hei
 async function screenshotGraph(editor: ProcessEditor, name: string, resetSelection?: boolean) {
   const viewport = editor.viewport();
   await viewport.triggerFitToScreen();
-  await viewport.waitForGraphTransformStable();
   if (resetSelection) {
     await editor.resetSelection();
   }

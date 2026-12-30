@@ -36,7 +36,8 @@ export default defineConfig({
   use: {
     actionTimeout: 0,
     trace: 'retain-on-failure',
-    headless: true
+    headless: true,
+    reducedMotion: 'reduce'
   },
   webServer: webServers,
   globalSetup: './tests/global.setup',
