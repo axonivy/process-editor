@@ -1,8 +1,8 @@
 diff --git a/esm/external/monaco-lsp-client/out/index.js b/esm/external/monaco-lsp-client/out/index.js
-index 6f98ad23b28d37b4d29cfa541790b16980e61cfd..049c26602b85c0da31bc40d23ad6f3c4deb49805 100644
+index ffc51ff8..50f4bf83 100644
 --- a/esm/external/monaco-lsp-client/out/index.js
 +++ b/esm/external/monaco-lsp-client/out/index.js
-@@ -2061,7 +2061,8 @@ var LspCodeActionProvider = class {
+@@ -2063,7 +2063,8 @@ var LspCodeActionProvider = class {
          diagnostics: context.markers.map((marker) => ({
            range: this._client.bridge.translateRange(model, Range.lift(marker)),
            message: marker.message,
@@ -12,7 +12,7 @@ index 6f98ad23b28d37b4d29cfa541790b16980e61cfd..049c26602b85c0da31bc40d23ad6f3c4
          })),
          triggerKind: toLspCodeActionTriggerKind(context.trigger)
        }
-@@ -2933,7 +2934,7 @@ var TextDocumentSynchronizer = class extends Disposable {
+@@ -2983,7 +2984,7 @@ var TextDocumentSynchronizer = class extends Disposable {
    }
    _getOrCreateManagedModel(m) {
      if (!this._started) throw new Error("Not started");
@@ -21,7 +21,7 @@ index 6f98ad23b28d37b4d29cfa541790b16980e61cfd..049c26602b85c0da31bc40d23ad6f3c4
      let mm = this._managedModels.get(m);
      if (!mm) {
        mm = new ManagedModel(m, this._server);
-@@ -2948,7 +2949,7 @@ var TextDocumentSynchronizer = class extends Disposable {
+@@ -2998,7 +2999,7 @@ var TextDocumentSynchronizer = class extends Disposable {
      return mm;
    }
    translateBack(textDocument, position) {
@@ -30,7 +30,7 @@ index 6f98ad23b28d37b4d29cfa541790b16980e61cfd..049c26602b85c0da31bc40d23ad6f3c4
      const textModel = this._managedModelsReverse.get(uri);
      if (!textModel) throw new Error(`No text model for uri ${uri}`);
      return {
-@@ -2957,7 +2958,7 @@ var TextDocumentSynchronizer = class extends Disposable {
+@@ -3007,7 +3008,7 @@ var TextDocumentSynchronizer = class extends Disposable {
      };
    }
    translateBackRange(textDocument, range) {
@@ -39,7 +39,7 @@ index 6f98ad23b28d37b4d29cfa541790b16980e61cfd..049c26602b85c0da31bc40d23ad6f3c4
      const textModel = this._managedModelsReverse.get(uri);
      if (!textModel) throw new Error(`No text model for uri ${uri}`);
      return {
-@@ -2992,7 +2993,7 @@ var ManagedModel = class extends Disposable {
+@@ -3042,7 +3043,7 @@ var ManagedModel = class extends Disposable {
      super();
      this._textModel = _textModel;
      this._api = _api;
