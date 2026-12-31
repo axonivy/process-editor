@@ -30,7 +30,7 @@ import {
   initializeDiagramContainer
 } from '@eclipse-glsp/client';
 import { Container } from 'inversify';
-import type { Event, MessageConnection, NotificationHandler, ProgressType } from 'vscode-jsonrpc';
+import type { Event, MessageConnection, NotificationHandler, ProgressType, RequestParam } from 'vscode-jsonrpc';
 import ivyDiagramModule from '../diagram/di.config';
 
 export class StubMessageConnection implements MessageConnection {
@@ -58,7 +58,7 @@ export class StubMessageConnection implements MessageConnection {
   onProgress<P>(type: ProgressType<P>, token: string | number, handler: NotificationHandler<P>): Disposable {
     throw new Error('Method not implemented.');
   }
-  sendProgress<P>(type: ProgressType<P>, token: string | number, value: P): Promise<void> {
+  sendProgress<P>(type: ProgressType<P>, token: string | number, value: P | NoInfer<RequestParam<P>>): Promise<void> {
     throw new Error('Method not implemented.');
   }
   onUnhandledProgress = this.mockEvent;
