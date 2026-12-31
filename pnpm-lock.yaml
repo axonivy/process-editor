@@ -83,14 +83,14 @@ importers:
         specifier: ^5.108.4
         version: 5.109.0(@types/react@19.3.4)(react@19.3.1)
       i18next:
-        specifier: ^26.4.0
-        version: 26.7.2(typescript@6.0.3)
+        specifier: ^27.0.0
+        version: 27.2.2(typescript@6.0.3)
       i18next-browser-languagedetector:
         specifier: ^8.2.1
         version: 8.3.2
       react-i18next:
         specifier: ^17.0.12
-        version: 17.1.13(i18next@26.7.2(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3)
+        version: 17.1.13(i18next@27.2.2(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3)
     devDependencies:
       '@axonivy/monaco-vite-plugin':
         specifier: workspace:~
@@ -159,8 +159,8 @@ importers:
         specifier: ^5.108.4
         version: 5.109.0(@types/react@19.3.4)(react@19.3.1)
       i18next:
-        specifier: ^26.4.0
-        version: 26.7.2(typescript@6.0.3)
+        specifier: ^27.0.0
+        version: 27.2.2(typescript@6.0.3)
       i18next-browser-languagedetector:
         specifier: ^8.2.1
         version: 8.3.2
@@ -175,7 +175,7 @@ importers:
         version: 19.3.1(react@19.3.1)
       react-i18next:
         specifier: ^17.0.12
-        version: 17.1.13(i18next@26.7.2(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3)
+        version: 17.1.13(i18next@27.2.2(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3)
     devDependencies:
       '@axonivy/monaco-vite-plugin':
         specifier: workspace:~
@@ -217,8 +217,8 @@ importers:
         specifier: 2.7.0
         version: 2.7.0(inversify@6.2.2(reflect-metadata@0.2.2))(reflect-metadata@0.2.2)
       i18next:
-        specifier: ^26.4.0
-        version: 26.7.2(typescript@6.0.3)
+        specifier: ^27.0.0
+        version: 27.2.2(typescript@6.0.3)
       i18next-browser-languagedetector:
         specifier: ^8.2.1
         version: 8.3.2
@@ -263,8 +263,8 @@ importers:
         specifier: ^3.4.13
         version: 3.5.2
       i18next:
-        specifier: ^26.0.0
-        version: 26.7.2(typescript@6.0.3)
+        specifier: ^26.0.0 || ^27.0.0
+        version: 27.2.2(typescript@6.0.3)
       inversify:
         specifier: ^6.2
         version: 6.2.2(reflect-metadata@0.2.2)
@@ -279,7 +279,7 @@ importers:
         version: 19.3.1(react@19.3.1)
       react-i18next:
         specifier: ^17.0.0
-        version: 17.1.13(i18next@26.7.2(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3)
+        version: 17.1.13(i18next@27.2.2(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3)
       snabbdom:
         specifier: 3.5.1
         version: 3.5.1
@@ -348,8 +348,8 @@ importers:
         specifier: 2.7.0
         version: 2.7.0(inversify@6.2.2(reflect-metadata@0.2.2))(reflect-metadata@0.2.2)
       i18next:
-        specifier: ^26.0.0
-        version: 26.7.2(typescript@6.0.3)
+        specifier: ^26.0.0 || ^27.0.0
+        version: 27.2.2(typescript@6.0.3)
       inversify:
         specifier: ^6.2
         version: 6.2.2(reflect-metadata@0.2.2)
@@ -431,8 +431,8 @@ importers:
         specifier: ^9.0
         version: 9.4.0(react@19.3.1)
       i18next:
-        specifier: ^26.0.0
-        version: 26.7.2(typescript@6.0.3)
+        specifier: ^26.0.0 || ^27.0.0
+        version: 27.2.2(typescript@6.0.3)
       immer:
         specifier: ^11.1.18
         version: 11.2.26
@@ -447,7 +447,7 @@ importers:
         version: 6.1.7(@types/react@19.3.4)(react@19.3.1)
       react-i18next:
         specifier: ^17.0.0
-        version: 17.1.13(i18next@26.7.2(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3)
+        version: 17.1.13(i18next@27.2.2(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3)
     devDependencies:
       '@axonivy/jsonrpc':
         specifier: next-15.1.0
@@ -3083,14 +3083,6 @@ packages:
   i18next-resources-for-ts@2.1.2:
     resolution: {integrity: sha512-1SwWSlbgpMx/AyWYJvPrg2ns1CzXsaM0olmqfDSm2fIzwbChdkxeaiAXw0xhdNPuo/v8nuwxVTLfpf8NxrdlNw==}
     hasBin: true
-
-  i18next@26.7.2:
-    resolution: {integrity: sha512-RsOY3BeaCDdkk52NeJSFAXELQ2rQXBO/tOub6L8ue2ICPfR/FRDWDOfEDg4xMPd1SqO5goVYQ6i72qWEUB/PPw==}
-    peerDependencies:
-      typescript: ^5 || ^6 || ^7
-    peerDependenciesMeta:
-      typescript:
-        optional: true
 
   i18next@27.2.2:
     resolution: {integrity: sha512-1/AJgz/bpE/YL6tqekQlZAzDhkmrUBbgU8+Xon/Lwv6c5WdYuyFZ9mb86OVfR2C2XujUDT7Rz23Ydaq4l981lA==}
@@ -7088,13 +7080,13 @@ snapshots:
     transitivePeerDependencies:
       - '@swc/helpers'
 
-  i18next@26.7.2(typescript@6.0.3):
-    optionalDependencies:
-      typescript: 6.0.3
-
   i18next@27.2.2(@typescript/typescript6@6.0.2):
     optionalDependencies:
       typescript: '@typescript/typescript6@6.0.2'
+
+  i18next@27.2.2(typescript@6.0.3):
+    optionalDependencies:
+      typescript: 6.0.3
 
   iconv-lite@0.7.3:
     dependencies:
@@ -7689,11 +7681,11 @@ snapshots:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  react-i18next@17.1.13(i18next@26.7.2(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3):
+  react-i18next@17.1.13(i18next@27.2.2(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3):
     dependencies:
       '@babel/runtime': 7.29.7
       html-parse-stringify: 4.0.1
-      i18next: 26.7.2(typescript@6.0.3)
+      i18next: 27.2.2(typescript@6.0.3)
       react: 19.3.1
       use-sync-external-store: 1.7.0(react@19.3.1)
     optionalDependencies:
