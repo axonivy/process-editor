@@ -29,7 +29,7 @@
     "@axonivy/ui-icons": "~15.1.0-next",
     "@tanstack/react-query": "^5.108.4",
     "@tanstack/react-table": "^9.1",
-    "i18next": "^26.0.0",
+    "i18next": "^26.0.0 || ^27.0.0",
     "inversify": "^6.2",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
