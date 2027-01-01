@@ -1,0 +1,60 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/process.json",
+  "id" : "1A2C665127C6E366",
+  "config" : {
+    "data" : "screenshot.errorhandling.errorLoopCallInCallData"
+  },
+  "elements" : [ {
+      "id" : "f0",
+      "type" : "RequestStart",
+      "name" : "Start Loop",
+      "config" : {
+        "signature" : "start"
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 64 }
+      },
+      "connect" : [
+        { "id" : "f2", "to" : "f3" }
+      ]
+    }, {
+      "id" : "f1",
+      "type" : "TaskEnd",
+      "name" : "Other done",
+      "visual" : {
+        "at" : { "x" : 352, "y" : 64 }
+      }
+    }, {
+      "id" : "f3",
+      "type" : "SubProcessCall",
+      "name" : "Call in Call 1",
+      "config" : {
+        "processCall" : "subproc:call()"
+      },
+      "visual" : {
+        "at" : { "x" : 224, "y" : 64 }
+      },
+      "boundaries" : [ {
+          "id" : "f5",
+          "type" : "ErrorBoundaryEvent",
+          "name" : "ivy:error:loop",
+          "visual" : {
+            "at" : { "x" : 256, "y" : 104 },
+            "labelOffset" : { "x" : 57, "y" : 33 }
+          },
+          "connect" : [
+            { "id" : "f7", "to" : "f6" }
+          ]
+        } ],
+      "connect" : [
+        { "id" : "f4", "to" : "f1", "color" : "default" }
+      ]
+    }, {
+      "id" : "f6",
+      "type" : "TaskEnd",
+      "name" : "done",
+      "visual" : {
+        "at" : { "x" : 256, "y" : 192 }
+      }
+    } ]
+}

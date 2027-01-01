@@ -1,0 +1,75 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/process.json",
+  "id" : "1A2C6552EB9A9F1C",
+  "config" : {
+    "data" : "screenshot.errorhandling.htmlErrorData"
+  },
+  "elements" : [ {
+      "id" : "f0",
+      "type" : "RequestStart",
+      "name" : "",
+      "config" : {
+        "signature" : "start"
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 64 }
+      },
+      "connect" : [
+        { "id" : "f2", "to" : "f3" }
+      ]
+    }, {
+      "id" : "f1",
+      "type" : "TaskEnd",
+      "name" : "Approved",
+      "visual" : {
+        "at" : { "x" : 416, "y" : 64 }
+      }
+    }, {
+      "id" : "f3",
+      "type" : "DialogCall",
+      "name" : "Approve Request",
+      "config" : {
+        "dialog" : "process.test.project.hd:start()"
+      },
+      "visual" : {
+        "at" : { "x" : 224, "y" : 64 }
+      },
+      "boundaries" : [ {
+          "id" : "f5",
+          "type" : "ErrorBoundaryEvent",
+          "name" : "Declined",
+          "visual" : {
+            "at" : { "x" : 256, "y" : 104 },
+            "labelOffset" : { "x" : 49, "y" : 33 }
+          },
+          "connect" : [
+            { "id" : "f7", "to" : "f6" }
+          ]
+        } ],
+      "connect" : [
+        { "id" : "f4", "to" : "f1", "color" : "default" }
+      ]
+    }, {
+      "id" : "f6",
+      "type" : "Script",
+      "name" : "Log reason",
+      "visual" : {
+        "at" : { "x" : 256, "y" : 192 }
+      },
+      "connect" : [
+        { "id" : "f9", "to" : "f8" }
+      ]
+    }, {
+      "id" : "f8",
+      "type" : "ErrorEnd",
+      "name" : "Declined",
+      "config" : {
+        "throws" : {
+          "error" : "test:error"
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 416, "y" : 192 }
+      }
+    } ]
+}

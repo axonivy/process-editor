@@ -1,0 +1,111 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/process.json",
+  "id" : "1A2C657AEFBD85A2",
+  "config" : {
+    "data" : "screenshot.errorhandling.errorBoundaryFlightData"
+  },
+  "elements" : [ {
+      "id" : "f0",
+      "type" : "RequestStart",
+      "name" : "",
+      "config" : {
+        "signature" : "start"
+      },
+      "visual" : {
+        "at" : { "x" : 224, "y" : 64 }
+      },
+      "connect" : [
+        { "id" : "f2", "to" : "f3" }
+      ]
+    }, {
+      "id" : "f1",
+      "type" : "TaskEnd",
+      "name" : "Booking successful",
+      "visual" : {
+        "at" : { "x" : 832, "y" : 64 }
+      }
+    }, {
+      "id" : "f3",
+      "type" : "UserTask",
+      "name" : "Select flight & car",
+      "config" : {
+        "dialog" : "process.test.project.hd:start()"
+      },
+      "visual" : {
+        "at" : { "x" : 328, "y" : 64 }
+      },
+      "connect" : [
+        { "id" : "f4", "to" : "f5", "color" : "default" }
+      ]
+    }, {
+      "id" : "f5",
+      "type" : "UserTask",
+      "name" : "Book flight",
+      "config" : {
+        "dialog" : "process.test.project.hd:start()"
+      },
+      "visual" : {
+        "at" : { "x" : 472, "y" : 64 }
+      },
+      "boundaries" : [ {
+          "id" : "f7",
+          "type" : "ErrorBoundaryEvent",
+          "name" : "failed",
+          "visual" : {
+            "at" : { "x" : 504, "y" : 104 },
+            "labelOffset" : { "x" : 41, "y" : 33 }
+          },
+          "connect" : [
+            { "id" : "f13", "to" : "f12", "via" : [ { "x" : 504, "y" : 256 } ] }
+          ]
+        } ],
+      "connect" : [
+        { "id" : "f6", "to" : "f8", "color" : "default" }
+      ]
+    }, {
+      "id" : "f8",
+      "type" : "UserTask",
+      "name" : "Book car",
+      "config" : {
+        "dialog" : "process.test.project.hd:start()"
+      },
+      "visual" : {
+        "at" : { "x" : 648, "y" : 64 }
+      },
+      "boundaries" : [ {
+          "id" : "f10",
+          "type" : "ErrorBoundaryEvent",
+          "name" : "failed",
+          "visual" : {
+            "at" : { "x" : 680, "y" : 104 },
+            "labelOffset" : { "x" : 41, "y" : 33 }
+          },
+          "connect" : [
+            { "id" : "f15", "to" : "f14" }
+          ]
+        } ],
+      "connect" : [
+        { "id" : "f11", "to" : "f1" }
+      ]
+    }, {
+      "id" : "f12",
+      "type" : "TaskEnd",
+      "name" : "Booking failed",
+      "visual" : {
+        "at" : { "x" : 832, "y" : 256 }
+      }
+    }, {
+      "id" : "f14",
+      "type" : "UserTask",
+      "name" : "Cancel flight",
+      "config" : {
+        "dialog" : "process.test.project.hd:start()"
+      },
+      "visual" : {
+        "at" : { "x" : 680, "y" : 184 }
+      },
+      "connect" : [
+        { "id" : "f16", "to" : "f12", "via" : [ { "x" : 832, "y" : 184 } ] }
+      ]
+    } ]
+}

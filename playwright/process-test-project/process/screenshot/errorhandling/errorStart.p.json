@@ -1,0 +1,84 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/process.json",
+  "id" : "1A2C65C4D6BDB396",
+  "kind" : "CALLABLE_SUB",
+  "config" : {
+    "data" : "screenshot.errorhandling.errorStartData"
+  },
+  "elements" : [ {
+      "id" : "f0",
+      "type" : "CallSubStart",
+      "name" : "book flight",
+      "config" : {
+        "signature" : "call"
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 64 }
+      },
+      "connect" : [
+        { "id" : "f2", "to" : "f3" }
+      ]
+    }, {
+      "id" : "f1",
+      "type" : "CallSubEnd",
+      "visual" : {
+        "at" : { "x" : 520, "y" : 64 }
+      }
+    }, {
+      "id" : "f3",
+      "type" : "WebServiceCall",
+      "name" : "Register customer",
+      "config" : {
+        "clientId" : "webservice",
+        "operation" : {
+          "name" : "GetGeoIP",
+          "port" : "GeoIPServiceSoap"
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 232, "y" : 64 }
+      },
+      "connect" : [
+        { "id" : "f4", "to" : "f5", "color" : "default" }
+      ]
+    }, {
+      "id" : "f5",
+      "type" : "WebServiceCall",
+      "name" : "Book flight",
+      "config" : {
+        "clientId" : "webservice",
+        "operation" : {
+          "name" : "GetGeoIP",
+          "port" : "GeoIPServiceSoap"
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 392, "y" : 64 }
+      },
+      "connect" : [
+        { "id" : "f6", "to" : "f1", "color" : "default" }
+      ]
+    }, {
+      "id" : "f7",
+      "type" : "ErrorStartEvent",
+      "name" : "ivy:error:webservice",
+      "visual" : {
+        "at" : { "x" : 216, "y" : 160 }
+      },
+      "connect" : [
+        { "id" : "f9", "to" : "f8" }
+      ]
+    }, {
+      "id" : "f8",
+      "type" : "ErrorEnd",
+      "name" : "booking:flight:failed",
+      "config" : {
+        "throws" : {
+          "error" : "test:error"
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 408, "y" : 160 }
+      }
+    } ]
+}

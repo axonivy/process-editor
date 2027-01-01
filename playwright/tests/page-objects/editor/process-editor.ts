@@ -48,7 +48,6 @@ export class ProcessEditor {
     const file = options?.file ?? `process/test/${randomUUID()}.p.json`;
     await page.goto(`?server=${serverUrl}${ws}&app=${app}&project=${project}&file=${file}` + (options?.urlQueryParam ?? ''));
     await page.addStyleTag({ content: '.palette-body {transition: none !important;}' });
-    await page.emulateMedia({ reducedMotion: 'reduce' });
 
     const waitForElement = page.locator(options?.waitFor ?? startSelector).first();
     // wait for start element, give a reload if was not visible the first time

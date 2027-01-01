@@ -39,7 +39,6 @@ export const openMockInscription = async (page: Page, options?: { type?: string;
 };
 
 const initPage = async (page: Page) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.addStyleTag({ content: `.tsqd-parent-container { display: none; }` });
 };
 

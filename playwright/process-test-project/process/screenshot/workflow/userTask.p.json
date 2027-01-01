@@ -1,0 +1,110 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/process.json",
+  "id" : "1A2A34DB97383C01",
+  "config" : {
+    "data" : "screenshot.workflow.userTaskData"
+  },
+  "elements" : [ {
+      "id" : "f0",
+      "type" : "RequestStart",
+      "name" : "start",
+      "config" : {
+        "signature" : "start"
+      },
+      "visual" : {
+        "at" : { "x" : 488, "y" : 312 }
+      },
+      "connect" : [
+        { "id" : "f2", "to" : "f3" }
+      ]
+    }, {
+      "id" : "f1",
+      "type" : "TaskEnd",
+      "visual" : {
+        "at" : { "x" : 888, "y" : 312 }
+      }
+    }, {
+      "id" : "f3",
+      "type" : "UserTask",
+      "name" : "User Task",
+      "config" : {
+        "dialog" : "process.test.project.screenshot.hd:start()"
+      },
+      "visual" : {
+        "at" : { "x" : 688, "y" : 312 }
+      },
+      "connect" : [
+        { "id" : "f4", "to" : "f1", "color" : "default" }
+      ]
+    }, {
+      "id" : "f5",
+      "type" : "ProcessAnnotation",
+      "name" : [
+        "Task 1",
+        "CREATED"
+      ],
+      "visual" : {
+        "at" : { "x" : 488, "y" : 192 },
+        "size" : { "width" : 70, "height" : 62 }
+      },
+      "connect" : [
+        { "id" : "f10", "to" : "f0" }
+      ]
+    }, {
+      "id" : "f6",
+      "type" : "ProcessAnnotation",
+      "name" : [
+        "Task 1",
+        "DONE"
+      ],
+      "visual" : {
+        "at" : { "x" : 592, "y" : 192 },
+        "size" : { "width" : 70, "height" : 62 }
+      },
+      "connect" : [
+        { "id" : "f11", "to" : "f3" }
+      ]
+    }, {
+      "id" : "f7",
+      "type" : "ProcessAnnotation",
+      "name" : [
+        "Task 2",
+        "SUSPENDED"
+      ],
+      "visual" : {
+        "at" : { "x" : 687, "y" : 191 },
+        "size" : { "width" : 91, "height" : 63 }
+      },
+      "connect" : [
+        { "id" : "f12", "to" : "f3" }
+      ]
+    }, {
+      "id" : "f8",
+      "type" : "ProcessAnnotation",
+      "name" : [
+        "Task 2",
+        "RESUMED"
+      ],
+      "visual" : {
+        "at" : { "x" : 784, "y" : 192 },
+        "size" : { "width" : 70, "height" : 62 }
+      },
+      "connect" : [
+        { "id" : "f13", "to" : "f3" }
+      ]
+    }, {
+      "id" : "f9",
+      "type" : "ProcessAnnotation",
+      "name" : [
+        "Task 2",
+        "DONE"
+      ],
+      "visual" : {
+        "at" : { "x" : 888, "y" : 192 },
+        "size" : { "width" : 70, "height" : 62 }
+      },
+      "connect" : [
+        { "id" : "f14", "to" : "f1" }
+      ]
+    } ]
+}

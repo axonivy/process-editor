@@ -1,0 +1,60 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/process.json",
+  "id" : "1A2C6670E4B24F40",
+  "kind" : "CALLABLE_SUB",
+  "config" : {
+    "data" : "screenshot.errorhandling.errorLoopCallInCall1Data"
+  },
+  "elements" : [ {
+      "id" : "f0",
+      "type" : "CallSubStart",
+      "name" : "call()",
+      "config" : {
+        "signature" : "call"
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 64 }
+      },
+      "connect" : [
+        { "id" : "f5", "to" : "f4" }
+      ]
+    }, {
+      "id" : "f1",
+      "type" : "CallSubEnd",
+      "name" : "call end (never reached)",
+      "visual" : {
+        "at" : { "x" : 408, "y" : 64 }
+      }
+    }, {
+      "id" : "f3",
+      "type" : "TaskEnd",
+      "visual" : {
+        "at" : { "x" : 217, "y" : 79 }
+      }
+    }, {
+      "id" : "f4",
+      "type" : "SubProcessCall",
+      "name" : "Call in Call 2",
+      "config" : {
+        "processCall" : "subproc:call()"
+      },
+      "visual" : {
+        "at" : { "x" : 256, "y" : 64 }
+      },
+      "boundaries" : [ {
+          "id" : "f7",
+          "type" : "ErrorBoundaryEvent",
+          "name" : "Catch all",
+          "visual" : {
+            "at" : { "x" : 288, "y" : 104 },
+            "labelOffset" : { "x" : 49, "y" : 33 }
+          },
+          "connect" : [
+            { "id" : "f8", "to" : "f3", "via" : [ { "x" : 288, "y" : 152 }, { "x" : 216, "y" : 152 } ] }
+          ]
+        } ],
+      "connect" : [
+        { "id" : "f6", "to" : "f1" }
+      ]
+    } ]
+}
